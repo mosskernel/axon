@@ -13,7 +13,6 @@
 #include "loader.h"
 #include "registry.h"
 
-#define AXON_VERSION "0.1.0"
 
 int kernel_main(int argc, char **argv);
 

@@ -55,7 +55,7 @@ TEST(e2e_version) {
     const char *argv[] = {AXON_BIN, "--version", NULL};
     struct pty_result r = pty_run(argv, 24, 80, NULL, 0, TIMEOUT_MS);
     CHECK(exited_ok(&r));
-    CHECK(contains(&r, "axon 0.1.0"));
+    CHECK(contains(&r, "axon " AXON_VERSION));
     pty_result_free(&r);
 }
 
