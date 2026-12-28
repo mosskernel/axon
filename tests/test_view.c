@@ -1,12 +1,15 @@
 #define _POSIX_C_SOURCE 200809L
-#include "buffer.h"
-#include "kernel.h"
-#include "registry.h"
 #include "test.h"
-#include <axon/view.h>
+
 #include <locale.h>
 #include <stdlib.h>
 #include <unistd.h>
+
+#include <axon/view.h>
+
+#include "buffer.h"
+#include "kernel.h"
+#include "registry.h"
 
 /* ---- fake host: records draw_text / set_cursor ---- */
 
@@ -52,10 +55,10 @@ static void f_set_cursor(const struct axon_host *h, axon_region r, uint32_t row,
 }
 
 static const struct axon_host fake = {
-    .size = sizeof(struct axon_host),
-    .region_size = f_region_size,
-    .draw_text = f_draw_text,
-    .set_cursor = f_set_cursor,
+        .size = sizeof(struct axon_host),
+        .region_size = f_region_size,
+        .draw_text = f_draw_text,
+        .set_cursor = f_set_cursor,
 };
 
 static void reset_calls(void) {

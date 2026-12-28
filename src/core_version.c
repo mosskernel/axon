@@ -1,1 +1,3 @@
-const char *axon_version(void) { return AXON_VERSION; }
+const char *axon_version(void) {
+    return AXON_VERSION;
+}

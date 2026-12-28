@@ -1,9 +1,12 @@
 #define _POSIX_C_SOURCE 200809L
-#include "diag.h"
 #include "test.h"
-#include <axon/axon.h>
+
 #include <stdlib.h>
 #include <unistd.h>
+
+#include <axon/axon.h>
+
+#include "diag.h"
 
 static void read_file(const char *path, char *buf, size_t cap) {
     FILE *f = fopen(path, "r");
@@ -73,7 +76,9 @@ TEST(diag_log_writes_line) {
     diag_reset();
 }
 
-static void check_path(const char *got, const char *want) { CHECK_STR(got, want); }
+static void check_path(const char *got, const char *want) {
+    CHECK_STR(got, want);
+}
 
 TEST(diag_default_paths_respect_xdg) {
     setenv("XDG_STATE_HOME", "/s", 1);

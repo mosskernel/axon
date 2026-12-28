@@ -19,7 +19,9 @@ static struct {
 #define MODE ((const struct axon_mode_v1 *)I.mode->vtable)
 #define INSERT "insert"
 
-static int is_cont(char c) { return ((unsigned char)c & 0xC0) == 0x80; }
+static int is_cont(char c) {
+    return ((unsigned char)c & 0xC0) == 0x80;
+}
 
 /* UTF-8 bytes of cp into out[4]; 0 for a surrogate or out-of-range value. */
 static size_t utf8_encode(uint32_t cp, char *out) {
@@ -98,36 +100,36 @@ static int on_key(const struct axon_host *h, const char *event, const void *payl
         return AXON_CONTINUE;
     axon_pos p = CUR->get(I.cursor->self);
     switch (k->code) {
-    case AXON_KEY_ESC:
-        h->run_command(h, "mode.set", "normal");
-        return AXON_CONSUMED;
-    case AXON_KEY_CHAR: {
-        char buf[4];
-        size_t n = utf8_encode(k->codepoint, buf);
-        if (n)
-            insert_text(p, buf, n);
-        return AXON_CONSUMED;
-    }
-    case AXON_KEY_TAB:
-        insert_text(p, "\t", 1);
-        return AXON_CONSUMED;
-    case AXON_KEY_ENTER: {
-        /* keep the line's own line ending in a CRLF file */
-        struct axon_line l = BUF->line(I.buffer->self, BUF->current(I.buffer->self), p.line);
-        if (l.len > 0 && l.utf8[l.len - 1] == '\r')
-            insert_text(p, "\r\n", 2);
-        else
-            insert_text(p, "\n", 1);
-        return AXON_CONSUMED;
-    }
-    case AXON_KEY_BACKSPACE:
-        backspace(p);
-        return AXON_CONSUMED;
-    case AXON_KEY_DELETE:
-        delete_forward(p);
-        return AXON_CONSUMED;
-    default:
-        return AXON_CONTINUE;
+        case AXON_KEY_ESC:
+            h->run_command(h, "mode.set", "normal");
+            return AXON_CONSUMED;
+        case AXON_KEY_CHAR: {
+            char buf[4];
+            size_t n = utf8_encode(k->codepoint, buf);
+            if (n)
+                insert_text(p, buf, n);
+            return AXON_CONSUMED;
+        }
+        case AXON_KEY_TAB:
+            insert_text(p, "\t", 1);
+            return AXON_CONSUMED;
+        case AXON_KEY_ENTER: {
+            /* keep the line's own line ending in a CRLF file */
+            struct axon_line l = BUF->line(I.buffer->self, BUF->current(I.buffer->self), p.line);
+            if (l.len > 0 && l.utf8[l.len - 1] == '\r')
+                insert_text(p, "\r\n", 2);
+            else
+                insert_text(p, "\n", 1);
+            return AXON_CONSUMED;
+        }
+        case AXON_KEY_BACKSPACE:
+            backspace(p);
+            return AXON_CONSUMED;
+        case AXON_KEY_DELETE:
+            delete_forward(p);
+            return AXON_CONSUMED;
+        default:
+            return AXON_CONTINUE;
     }
 }
 
@@ -170,18 +172,18 @@ static int insert_init(const struct axon_host *h, void **ctx) {
 }
 
 static const struct axon_service_decl deps[] = {
-    {AXON_MODE_SERVICE, AXON_MODE_MAJOR, AXON_MODE_MINOR},
-    {AXON_BUFFER_SERVICE, AXON_BUFFER_MAJOR, AXON_BUFFER_MINOR},
-    {AXON_CURSOR_SERVICE, AXON_CURSOR_MAJOR, AXON_CURSOR_MINOR},
-    {0}};
+        {AXON_MODE_SERVICE, AXON_MODE_MAJOR, AXON_MODE_MINOR},
+        {AXON_BUFFER_SERVICE, AXON_BUFFER_MAJOR, AXON_BUFFER_MINOR},
+        {AXON_CURSOR_SERVICE, AXON_CURSOR_MAJOR, AXON_CURSOR_MINOR},
+        {0}};
 
 AXON_PLUGIN = {
-    .size = sizeof(struct axon_plugin_desc),
-    .abi_major = AXON_ABI_MAJOR,
-    .abi_minor = AXON_ABI_MINOR,
-    .name = "insert",
-    .version = "0.2",
-    .priority = 0,
-    .deps = deps,
-    .init = insert_init,
+        .size = sizeof(struct axon_plugin_desc),
+        .abi_major = AXON_ABI_MAJOR,
+        .abi_minor = AXON_ABI_MINOR,
+        .name = "insert",
+        .version = "0.2",
+        .priority = 0,
+        .deps = deps,
+        .init = insert_init,
 };

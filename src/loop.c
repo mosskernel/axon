@@ -1,5 +1,6 @@
 #define _GNU_SOURCE
 #include "loop.h"
+
 #include <errno.h>
 #include <fcntl.h>
 #include <poll.h>
@@ -148,7 +149,9 @@ void loop_set_idle(struct loop *l, void (*cb)(void *), void *ud) {
     l->idle_ud = ud;
 }
 
-void loop_stop(struct loop *l) { l->stop = true; }
+void loop_stop(struct loop *l) {
+    l->stop = true;
+}
 
 static void compact(struct loop *l) {
     size_t j = 0;
@@ -182,12 +185,14 @@ void loop_run_once(struct loop *l, int max_wait_ms) {
 
     int n = poll(pf, (nfds_t)(nw + 1), (int)wait_ms);
     if (n < 0) {
-        for (size_t i = 0; i <= nw; i++) pf[i].revents = 0;
+        for (size_t i = 0; i <= nw; i++)
+            pf[i].revents = 0;
     }
 
     if (pf[0].revents) {
         char buf[64];
-        while (read(l->wake[0], buf, sizeof buf) > 0) {}
+        while (read(l->wake[0], buf, sizeof buf) > 0) {
+        }
     }
 
     /* fds (indices are stable: removal only marks dead) */
@@ -222,7 +227,8 @@ void loop_run_once(struct loop *l, int max_wait_ms) {
     l->q = NULL;
     l->nq = l->cq = 0;
     pthread_mutex_unlock(&l->mu);
-    for (size_t i = 0; i < nq; i++) q[i].cb(q[i].ud);
+    for (size_t i = 0; i < nq; i++)
+        q[i].cb(q[i].ud);
     free(q);
 
     if (l->idle) l->idle(l->idle_ud);
@@ -230,5 +236,6 @@ void loop_run_once(struct loop *l, int max_wait_ms) {
 
 void loop_run(struct loop *l) {
     l->stop = false;
-    while (!l->stop) loop_run_once(l, -1);
+    while (!l->stop)
+        loop_run_once(l, -1);
 }

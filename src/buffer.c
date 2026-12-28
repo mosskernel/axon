@@ -1,6 +1,6 @@
 #define _GNU_SOURCE /* mkostemp */
 #include "buffer.h"
-#include "diag.h"
+
 #include <errno.h>
 #include <fcntl.h>
 #include <stdint.h>
@@ -10,11 +10,13 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+#include "diag.h"
+
 /* The text is held as its lines joined by '\n', with no terminator after the
  * last one; trailing_nl records whether saving should add it back. */
 struct buffer {
     char *path;
-    char *data;       /* lines joined by '\n', NUL-terminated (len bytes + 1) */
+    char *data; /* lines joined by '\n', NUL-terminated (len bytes + 1) */
     size_t len;
     size_t *starts;   /* byte offset of each line start */
     size_t nlines;    /* always >= 1 */
@@ -288,14 +290,14 @@ void buffer_on_change(struct buffer *b, buffer_change_fn fn, void *ud) {
 
 const struct axon_buffer_v1 *buffer_vtable(void) {
     static const struct axon_buffer_v1 vt = {
-        .size = sizeof(struct axon_buffer_v1),
-        .current = vt_current,
-        .path = vt_path,
-        .line_count = vt_line_count,
-        .line = vt_line,
-        .replace = vt_replace,
-        .save = vt_save,
-        .modified = vt_modified,
+            .size = sizeof(struct axon_buffer_v1),
+            .current = vt_current,
+            .path = vt_path,
+            .line_count = vt_line_count,
+            .line = vt_line,
+            .replace = vt_replace,
+            .save = vt_save,
+            .modified = vt_modified,
     };
     return &vt;
 }

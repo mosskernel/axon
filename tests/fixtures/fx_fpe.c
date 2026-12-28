@@ -21,10 +21,10 @@ static int fpe_init(const struct axon_host *host, void **ctx) {
 }
 
 AXON_PLUGIN = {
-    .size = sizeof(struct axon_plugin_desc),
-    .abi_major = AXON_ABI_MAJOR,
-    .abi_minor = AXON_ABI_MINOR,
-    .name = "fx_fpe",
-    .version = "0.1",
-    .init = fpe_init,
+        .size = sizeof(struct axon_plugin_desc),
+        .abi_major = AXON_ABI_MAJOR,
+        .abi_minor = AXON_ABI_MINOR,
+        .name = "fx_fpe",
+        .version = "0.1",
+        .init = fpe_init,
 };

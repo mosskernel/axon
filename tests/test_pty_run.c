@@ -1,8 +1,9 @@
 #define _GNU_SOURCE
-#include "pty_run.h"
 #include "test.h"
 
 #include <sys/wait.h>
+
+#include "pty_run.h"
 
 static const char *find(const struct pty_result *r, const char *s) {
     return r->out ? memmem(r->out, r->len, s, strlen(s)) : NULL;

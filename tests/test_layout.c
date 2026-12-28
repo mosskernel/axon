@@ -4,30 +4,28 @@
 #include "diag.h"
 #include "layout.h"
 
-static struct layout_claim edge(const char *owner, int32_t prio, uint64_t seq, uint32_t e, uint32_t size)
-{
-    return (struct layout_claim){(axon_region)seq + 1, owner, prio, seq,
-                                 {.size = sizeof(struct axon_region_spec),
-                                  .kind = AXON_REGION_EDGE,
-                                  .edge = e,
-                                  .thickness = size}};
+static struct layout_claim edge(const char *owner, int32_t prio, uint64_t seq, uint32_t e, uint32_t size) {
+    return (struct layout_claim){(axon_region)seq + 1, owner, prio, seq, {.size = sizeof(struct axon_region_spec), .kind = AXON_REGION_EDGE, .edge = e, .thickness = size}};
 }
 
-static struct layout_claim row(const char *owner, int32_t prio, uint64_t seq, int32_t r)
-{
-    return (struct layout_claim){(axon_region)seq + 1, owner, prio, seq,
-                                 {.size = sizeof(struct axon_region_spec),
-                                  .kind = AXON_REGION_ROW,
-                                  .row = r}};
+static struct layout_claim row(const char *owner, int32_t prio, uint64_t seq, int32_t r) {
+    return (struct layout_claim){(axon_region)seq + 1, owner, prio, seq, {.size = sizeof(struct axon_region_spec), .kind = AXON_REGION_ROW, .row = r}};
 }
 
-#define RECT_IS(r, a, b, c, d) \
-    do { CHECK_INT((r).row, a); CHECK_INT((r).col, b); CHECK_INT((r).rows, c); CHECK_INT((r).cols, d); } while (0)
+#define RECT_IS(r, a, b, c, d)  \
+    do {                        \
+        CHECK_INT((r).row, a);  \
+        CHECK_INT((r).col, b);  \
+        CHECK_INT((r).rows, c); \
+        CHECK_INT((r).cols, d); \
+    } while (0)
 
-static void reset(void) { diag_reset(); layout_reset_diag(); }
+static void reset(void) {
+    diag_reset();
+    layout_reset_diag();
+}
 
-TEST(layout_bottom_stack)
-{
+TEST(layout_bottom_stack) {
     reset();
     struct layout_claim c[] = {edge("lo", 1, 0, AXON_EDGE_BOTTOM, 2), edge("hi", 5, 1, AXON_EDGE_BOTTOM, 2)};
     struct layout_out o[2];
@@ -38,8 +36,7 @@ TEST(layout_bottom_stack)
     RECT_IS(m, 0, 0, 20, 80);
 }
 
-TEST(layout_absolute_conflict_priority)
-{
+TEST(layout_absolute_conflict_priority) {
     reset();
     struct layout_claim c[] = {row("a", 1, 0, 0), row("b", 3, 1, 0)};
     struct layout_out o[2];
@@ -59,8 +56,7 @@ TEST(layout_absolute_conflict_priority)
     reset();
 }
 
-TEST(layout_absolute_conflict_config)
-{
+TEST(layout_absolute_conflict_config) {
     reset();
     struct config *cfg = config_parse("[conflicts]\nrow.0 = a\n");
     struct layout_claim c[] = {row("a", 1, 0, 0), row("b", 3, 1, 0)};
@@ -74,8 +70,7 @@ TEST(layout_absolute_conflict_config)
     reset();
 }
 
-TEST(layout_absolute_equal_first_wins)
-{
+TEST(layout_absolute_equal_first_wins) {
     reset();
     struct layout_claim c[] = {row("a", 2, 7, 0), row("b", 2, 3, 0)};
     struct layout_out o[2];
@@ -86,8 +81,7 @@ TEST(layout_absolute_equal_first_wins)
     reset();
 }
 
-TEST(layout_negative_row)
-{
+TEST(layout_negative_row) {
     reset();
     struct layout_claim c[] = {row("a", 1, 0, -1), row("far", 1, 1, 99), row("far2", 1, 2, -99)};
     struct layout_out o[3];
@@ -101,8 +95,7 @@ TEST(layout_negative_row)
     RECT_IS(m, 0, 0, 23, 80);
 }
 
-TEST(layout_edge_skips_absolute)
-{
+TEST(layout_edge_skips_absolute) {
     reset();
     struct layout_claim c[] = {row("a", 1, 0, 23), edge("s", 1, 1, AXON_EDGE_BOTTOM, 1)};
     struct layout_out o[2];
@@ -112,8 +105,7 @@ TEST(layout_edge_skips_absolute)
     RECT_IS(m, 0, 0, 22, 80);
 }
 
-TEST(layout_corner_by_priority)
-{
+TEST(layout_corner_by_priority) {
     reset();
     struct layout_claim c[] = {edge("b", 10, 0, AXON_EDGE_BOTTOM, 1), edge("l", 1, 1, AXON_EDGE_LEFT, 20)};
     struct layout_out o[2];
@@ -129,8 +121,7 @@ TEST(layout_corner_by_priority)
     RECT_IS(o[0].rect, 23, 20, 1, 60);
 }
 
-TEST(layout_main_largest_band)
-{
+TEST(layout_main_largest_band) {
     reset();
     struct layout_claim c[] = {row("a", 1, 0, 10)};
     struct layout_out o[1];
@@ -139,8 +130,7 @@ TEST(layout_main_largest_band)
     RECT_IS(m, 11, 0, 13, 80);
 }
 
-TEST(layout_tiny_one_row)
-{
+TEST(layout_tiny_one_row) {
     reset();
     struct layout_claim c[] = {edge("s", 1, 0, AXON_EDGE_BOTTOM, 1)};
     struct layout_out o[1];
@@ -150,8 +140,7 @@ TEST(layout_tiny_one_row)
     RECT_IS(m, 0, 0, 0, 0);
 }
 
-TEST(layout_tiny_zero)
-{
+TEST(layout_tiny_zero) {
     reset();
     struct layout_claim c[] = {edge("s", 1, 0, AXON_EDGE_BOTTOM, 1), row("r", 1, 1, 0),
                                edge("l", 1, 2, AXON_EDGE_LEFT, 3), edge("z", 1, 3, AXON_EDGE_TOP, 0)};
@@ -166,8 +155,7 @@ TEST(layout_tiny_zero)
     layout_compute(0, 0, NULL, 0, NULL, o, &m);
 }
 
-TEST(layout_resize_recompute)
-{
+TEST(layout_resize_recompute) {
     reset();
     struct layout_claim c[] = {edge("s", 1, 0, AXON_EDGE_BOTTOM, 1), row("t", 1, 1, 0)};
     struct layout_out o[2];
@@ -180,8 +168,7 @@ TEST(layout_resize_recompute)
     RECT_IS(m, 1, 0, 8, 80);
 }
 
-int main(void)
-{
+int main(void) {
     RUN(layout_bottom_stack);
     RUN(layout_absolute_conflict_priority);
     RUN(layout_absolute_conflict_config);

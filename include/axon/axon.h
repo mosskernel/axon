@@ -37,8 +37,12 @@ enum axon_result {
     AXON_ERR_UNDECLARED = -3,
     AXON_ERR_NOT_FOUND = -4
 };
-enum axon_event_result { AXON_CONTINUE = 0, AXON_CONSUMED = 1 };
-enum axon_log_level { AXON_LOG_DEBUG, AXON_LOG_INFO, AXON_LOG_WARN, AXON_LOG_ERROR };
+enum axon_event_result { AXON_CONTINUE = 0,
+                         AXON_CONSUMED = 1 };
+enum axon_log_level { AXON_LOG_DEBUG,
+                      AXON_LOG_INFO,
+                      AXON_LOG_WARN,
+                      AXON_LOG_ERROR };
 
 /* A service a plugin depends on or provides. Arrays end with {0}. */
 struct axon_service_decl {
@@ -83,7 +87,9 @@ enum axon_key_code {
     AXON_KEY_PAGE_DOWN,
     AXON_KEY_DELETE
 };
-enum { AXON_MOD_SHIFT = 1, AXON_MOD_ALT = 2, AXON_MOD_CTRL = 4 };
+enum { AXON_MOD_SHIFT = 1,
+       AXON_MOD_ALT = 2,
+       AXON_MOD_CTRL = 4 };
 struct axon_key_event {
     uint32_t code;
     uint32_t codepoint;
@@ -104,15 +110,22 @@ struct axon_diagnostics_event {
 
 /* drawing */
 #define AXON_COLOR_DEFAULT 0xFFFFFFFFu /* else 0x00RRGGBB */
-enum { AXON_ATTR_BOLD = 1, AXON_ATTR_ITALIC = 2, AXON_ATTR_UNDERLINE = 4, AXON_ATTR_REVERSE = 8 };
+enum { AXON_ATTR_BOLD = 1,
+       AXON_ATTR_ITALIC = 2,
+       AXON_ATTR_UNDERLINE = 4,
+       AXON_ATTR_REVERSE = 8 };
 struct axon_style {
     uint32_t fg, bg;
     uint16_t attrs;
 };
 typedef int32_t axon_region; /* < 0 = invalid */
 #define AXON_REGION_MAIN 0
-enum axon_region_kind { AXON_REGION_EDGE, AXON_REGION_ROW };
-enum axon_edge { AXON_EDGE_TOP, AXON_EDGE_BOTTOM, AXON_EDGE_LEFT, AXON_EDGE_RIGHT };
+enum axon_region_kind { AXON_REGION_EDGE,
+                        AXON_REGION_ROW };
+enum axon_edge { AXON_EDGE_TOP,
+                 AXON_EDGE_BOTTOM,
+                 AXON_EDGE_LEFT,
+                 AXON_EDGE_RIGHT };
 /* `size` must be sizeof(struct axon_region_spec) as built (append-only growth);
  * claim_region rejects a smaller spec. Initialise with designated initialisers. */
 struct axon_region_spec {

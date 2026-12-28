@@ -28,10 +28,10 @@ static int overflow_init(const struct axon_host *host, void **ctx) {
 }
 
 AXON_PLUGIN = {
-    .size = sizeof(struct axon_plugin_desc),
-    .abi_major = AXON_ABI_MAJOR,
-    .abi_minor = AXON_ABI_MINOR,
-    .name = "fx_stack_overflow",
-    .version = "0.1",
-    .init = overflow_init,
+        .size = sizeof(struct axon_plugin_desc),
+        .abi_major = AXON_ABI_MAJOR,
+        .abi_minor = AXON_ABI_MINOR,
+        .name = "fx_stack_overflow",
+        .version = "0.1",
+        .init = overflow_init,
 };

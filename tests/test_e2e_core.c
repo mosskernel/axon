@@ -1,10 +1,12 @@
 #define _GNU_SOURCE
-#include "pty_run.h"
 #include "test.h"
+
 #include <signal.h>
 #include <stdlib.h>
 #include <sys/wait.h>
 #include <unistd.h>
+
+#include "pty_run.h"
 
 #define TIMEOUT_MS 5000
 
@@ -95,9 +97,9 @@ TEST(e2e_div_by_zero_restores_terminal) {
 TEST(e2e_resize_no_crash) {
     const char *argv[] = {AXON_BIN, "--plugin-dir", empty_dir, file_path, NULL};
     struct pty_step steps[] = {
-        {.wait_for = PTY_READY, .input = NULL, .resize_rows = 1, .resize_cols = 10},
-        {.delay_ms = 200, .input = NULL, .resize_rows = 0, .resize_cols = 0},
-        {.delay_ms = 200, .input = "\x03", .len = 1},
+            {.wait_for = PTY_READY, .input = NULL, .resize_rows = 1, .resize_cols = 10},
+            {.delay_ms = 200, .input = NULL, .resize_rows = 0, .resize_cols = 0},
+            {.delay_ms = 200, .input = "\x03", .len = 1},
     };
     struct pty_result r = pty_run(argv, 24, 80, steps, 3, TIMEOUT_MS);
     CHECK(exited_ok(&r));

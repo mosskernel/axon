@@ -89,12 +89,12 @@ static int hello_init(const struct axon_host *h, void **ctx) {
 }
 
 AXON_PLUGIN = {
-    .size = sizeof(struct axon_plugin_desc),
-    .abi_major = AXON_ABI_MAJOR,
-    .abi_minor = AXON_ABI_MINOR,
-    .name = "hello",
-    .version = "0.1",
-    .init = hello_init,
+        .size = sizeof(struct axon_plugin_desc),
+        .abi_major = AXON_ABI_MAJOR,
+        .abi_minor = AXON_ABI_MINOR,
+        .name = "hello",
+        .version = "0.1",
+        .init = hello_init,
 };
 ```
 

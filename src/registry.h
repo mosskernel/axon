@@ -1,8 +1,9 @@
 #ifndef AXON_REGISTRY_H
 #define AXON_REGISTRY_H
 
-#include <axon/axon.h>
 #include <stdint.h>
+
+#include <axon/axon.h>
 
 struct config;
 

@@ -13,7 +13,6 @@
 #include "loader.h"
 #include "registry.h"
 
-
 int kernel_main(int argc, char **argv);
 
 /* ---- view service (view.c) ---- */
@@ -36,10 +35,10 @@ struct plugin_rec {
     const struct candidate *cand;
     struct owner owner;
     struct axon_host host;
-    char *section;               /* "plugin.<name>" */
+    char *section;                                    /* "plugin.<name>" */
     bool *done_provides, *done_replaces, *done_wraps; /* per declaration */
-    bool view_owner;             /* replaced or wrapped `view` (or is the kernel) */
-    bool dead;                   /* skipped: its registrations were removed */
+    bool view_owner;                                  /* replaced or wrapped `view` (or is the kernel) */
+    bool dead;                                        /* skipped: its registrations were removed */
     void *ctx;
 };
 
@@ -56,8 +55,8 @@ struct region {
 struct hook {
     struct hook *next;
     struct plugin_rec *rec;
-    int fd;          /* fd hooks */
-    int64_t timer;   /* timer hooks (0 for fd hooks) */
+    int fd;        /* fd hooks */
+    int64_t timer; /* timer hooks (0 for fd hooks) */
     bool repeat;
     axon_fd_fn fd_fn;
     axon_cb_fn cb_fn;

@@ -1,17 +1,16 @@
 #define _GNU_SOURCE
-#include "kernel.h"
-
-#include "config.h"
-#include "diag.h"
-#include "loop.h"
-#include "tty.h"
-
 #include <stdarg.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+
+#include "config.h"
+#include "diag.h"
+#include "kernel.h"
+#include "loop.h"
+#include "tty.h"
 
 static struct plugin_rec *rec_of(const struct axon_host *h) {
     return h->plugin;
@@ -69,7 +68,7 @@ static const struct axon_service_ref *h_wrap(const struct axon_host *h, const ch
     if (i < 0)
         return NULL;
     const struct axon_service_ref *next =
-        reg_wrap(rec->k->reg, &rec->owner, name, major, vtable, self);
+            reg_wrap(rec->k->reg, &rec->owner, name, major, vtable, self);
     if (next) {
         rec->done_wraps[i] = true;
         if (is_view(name, major))
@@ -112,7 +111,7 @@ static axon_region h_claim_region(const struct axon_host *h, const struct axon_r
     struct kernel *k = rec->k;
     /* the smallest spec this kernel understands: through `row` (ABI 0.1) */
     const size_t min_size =
-        offsetof(struct axon_region_spec, row) + sizeof(((struct axon_region_spec *)0)->row);
+            offsetof(struct axon_region_spec, row) + sizeof(((struct axon_region_spec *)0)->row);
     if (!spec || spec->size < min_size)
         return -1;
     if (spec->kind == AXON_REGION_EDGE) {
@@ -131,10 +130,10 @@ static axon_region h_claim_region(const struct axon_host *h, const struct axon_r
     }
     axon_region id = (axon_region)(k->nregions + 1);
     k->regions[k->nregions++] = (struct region){
-        .claim = {id, rec->owner.name, rec->owner.priority, k->claim_seq++, {0}},
-        .rec = rec,
-        .fn = fn,
-        .ud = ud,
+            .claim = {id, rec->owner.name, rec->owner.priority, k->claim_seq++, {0}},
+            .rec = rec,
+            .fn = fn,
+            .ud = ud,
     };
     /* copy what both sides know; a larger (newer) spec is truncated, members a
      * smaller (older) one lacks stay zero */
@@ -386,31 +385,31 @@ void host_init(struct plugin_rec *rec, struct kernel *k) {
     rec->k = k;
     rec->owner = (struct owner){desc->name, rec->cand->priority, &rec->host};
     rec->host = (struct axon_host){
-        .size = sizeof(struct axon_host),
-        .abi_major = AXON_ABI_MAJOR,
-        .abi_minor = AXON_ABI_MINOR,
-        .plugin = rec,
-        .provide = h_provide,
-        .replace = h_replace,
-        .wrap = h_wrap,
-        .get = h_get,
-        .register_command = h_register_command,
-        .run_command = h_run_command,
-        .subscribe = h_subscribe,
-        .emit = h_emit,
-        .claim_region = h_claim_region,
-        .region_size = h_region_size,
-        .draw_text = h_draw_text,
-        .fill = h_fill,
-        .set_cursor = h_set_cursor,
-        .request_redraw = h_request_redraw,
-        .watch_fd = h_watch_fd,
-        .unwatch_fd = h_unwatch_fd,
-        .add_timer = h_add_timer,
-        .cancel_timer = h_cancel_timer,
-        .post = h_post,
-        .log = h_log,
-        .config_get = h_config_get,
+            .size = sizeof(struct axon_host),
+            .abi_major = AXON_ABI_MAJOR,
+            .abi_minor = AXON_ABI_MINOR,
+            .plugin = rec,
+            .provide = h_provide,
+            .replace = h_replace,
+            .wrap = h_wrap,
+            .get = h_get,
+            .register_command = h_register_command,
+            .run_command = h_run_command,
+            .subscribe = h_subscribe,
+            .emit = h_emit,
+            .claim_region = h_claim_region,
+            .region_size = h_region_size,
+            .draw_text = h_draw_text,
+            .fill = h_fill,
+            .set_cursor = h_set_cursor,
+            .request_redraw = h_request_redraw,
+            .watch_fd = h_watch_fd,
+            .unwatch_fd = h_unwatch_fd,
+            .add_timer = h_add_timer,
+            .cancel_timer = h_cancel_timer,
+            .post = h_post,
+            .log = h_log,
+            .config_get = h_config_get,
     };
     if (asprintf(&rec->section, "plugin.%s", desc->name) < 0)
         rec->section = NULL;
