@@ -1,3 +1,5 @@
+#include <signal.h>
+
 #include "axon/axon.h"
 
 /* Both operands volatile: the compiler can't see the zero, and can't rewrite
@@ -10,8 +12,14 @@ static int on_key(const struct axon_host *h, const char *event, const void *payl
     (void)event;
     (void)ud;
     const struct axon_key_event *k = payload;
-    if (k->code == AXON_KEY_CHAR && k->codepoint == 'x' && k->mods == 0)
-        return numerator / zero;
+    if (k->code == AXON_KEY_CHAR && k->codepoint == 'x' && k->mods == 0) {
+        int quotient = numerator / zero;
+
+        // x86 never gets here. arm64 doesn't trap on integer division by zero.
+        raise(SIGFPE);
+        return quotient;
+    }
+
     return AXON_CONTINUE;
 }
 
