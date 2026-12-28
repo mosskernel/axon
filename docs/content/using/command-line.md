@@ -14,7 +14,7 @@ axon [--plugin-dir DIR] [--version] [FILE]
 | --- | --- |
 | `FILE` | The file to show. At most one. A missing file gives an empty buffer with that name. |
 | `--plugin-dir DIR` | Load plugins from `DIR` instead of the default plugin directory. |
-| `--version` | Print `axon 0.1.0` to standard output and exit with status 0. |
+| `--version` | Print `axon` and its version, such as `axon 0.1.0`, to standard output and exit with status 0. |
 | `--` | End of options. The next argument is a file name, even if it starts with `-`. |
 
 A lone `-` is treated as a file name. Any other argument starting with `-`,
