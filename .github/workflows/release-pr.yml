@@ -1,0 +1,31 @@
+name: Release pull request
+
+# Rebuilds release/next from develop with the new Versions and Changelogs that
+# notch works out, and opens or updates its pull request into master.
+
+on:
+  push:
+    branches: [develop]
+
+# Everything that writes uses RELEASE_TOKEN.
+permissions:
+  contents: read
+
+concurrency:
+  group: release-pr
+  cancel-in-progress: true
+
+jobs:
+  release-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .notch-version
+          sparse-checkout-cone-mode: false
+      - id: notch
+        run: echo "version=$(cat .notch-version)" >> "$GITHUB_OUTPUT"
+      - uses: twanman1412/notch-action/release-pr@v1
+        with:
+          token: ${{ secrets.RELEASE_TOKEN }}
+          notch-version: ${{ steps.notch.outputs.version }}
