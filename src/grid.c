@@ -15,8 +15,7 @@ static const struct axon_style DEFAULT_STYLE = {AXON_COLOR_DEFAULT, AXON_COLOR_D
 /* ---- output buffer ---- */
 
 /* Keeps data NUL-terminated (not counted in len) once anything was written. */
-static void out_write(struct outbuf *o, const char *s, size_t n)
-{
+static void out_write(struct outbuf *o, const char *s, size_t n) {
     if (o->len + n + 1 > o->cap) {
         size_t cap = o->cap ? o->cap : 256;
         while (cap < o->len + n + 1)
@@ -32,26 +31,22 @@ static void out_write(struct outbuf *o, const char *s, size_t n)
     o->data[o->len] = 0;
 }
 
-void out_puts(struct outbuf *o, const char *s)
-{
+void out_puts(struct outbuf *o, const char *s) {
     out_write(o, s, strlen(s));
 }
 
-void out_free(struct outbuf *o)
-{
+void out_free(struct outbuf *o) {
     free(o->data);
     *o = (struct outbuf){0};
 }
 
-static void out_printf_num(struct outbuf *o, const char *fmt, unsigned a, unsigned b)
-{
+static void out_printf_num(struct outbuf *o, const char *fmt, unsigned a, unsigned b) {
     char tmp[48];
     int n = snprintf(tmp, sizeof tmp, fmt, a, b);
     out_write(o, tmp, (size_t)n);
 }
 
-static void out_utf8(struct outbuf *o, uint32_t cp)
-{
+static void out_utf8(struct outbuf *o, uint32_t cp) {
     char b[4];
     size_t n;
     if (cp < 0x80) {
@@ -78,20 +73,17 @@ static void out_utf8(struct outbuf *o, uint32_t cp)
 
 /* ---- grid storage ---- */
 
-static struct cell blank_cell(void)
-{
+static struct cell blank_cell(void) {
     return (struct cell){' ', 1, DEFAULT_STYLE};
 }
 
-void grid_clear(struct grid *g)
-{
+void grid_clear(struct grid *g) {
     size_t n = (size_t)g->rows * g->cols;
     for (size_t i = 0; i < n; i++)
         g->cells[i] = blank_cell();
 }
 
-void grid_resize(struct grid *g, uint32_t rows, uint32_t cols)
-{
+void grid_resize(struct grid *g, uint32_t rows, uint32_t cols) {
     free(g->cells);
     g->cells = NULL;
     g->rows = rows;
@@ -105,8 +97,7 @@ void grid_resize(struct grid *g, uint32_t rows, uint32_t cols)
     grid_clear(g);
 }
 
-void grid_free(struct grid *g)
-{
+void grid_free(struct grid *g) {
     free(g->cells);
     *g = (struct grid){0};
 }
@@ -114,8 +105,7 @@ void grid_free(struct grid *g)
 /* ---- drawing ---- */
 
 /* Strict UTF-8 decode of one sequence; a bad byte yields U+FFFD consuming 1. */
-static uint32_t decode(const unsigned char *s, size_t len, size_t *used)
-{
+static uint32_t decode(const unsigned char *s, size_t len, size_t *used) {
     unsigned c = s[0];
     *used = 1;
     if (c < 0x80)
@@ -145,8 +135,7 @@ static uint32_t decode(const unsigned char *s, size_t len, size_t *used)
 }
 
 /* Maps cp to the codepoint actually drawn; *w is its width (0 = draw nothing). */
-static uint32_t sanitize(uint32_t cp, int *w)
-{
+static uint32_t sanitize(uint32_t cp, int *w) {
     if (cp < 0x20 || (cp >= 0x7F && cp < 0xA0)) {
         *w = 1;
         return '?';
@@ -160,16 +149,14 @@ static uint32_t sanitize(uint32_t cp, int *w)
     return cp;
 }
 
-static struct cell *cell_at(struct grid *g, uint32_t r, uint32_t c)
-{
+static struct cell *cell_at(struct grid *g, uint32_t r, uint32_t c) {
     return &g->cells[(size_t)r * g->cols + c];
 }
 
 /* Writes one glyph of width 1 or 2 at (r,c); caller guarantees it fits in the grid.
  * Splitting an existing wide char turns its surviving half into a space. */
 static void put_glyph(struct grid *g, uint32_t r, uint32_t c, uint32_t cp, int w,
-                      struct axon_style s)
-{
+                      struct axon_style s) {
     for (int i = 0; i < w; i++) {
         struct cell *x = cell_at(g, r, c + (uint32_t)i);
         if (x->width == 0 && c + (uint32_t)i > 0)
@@ -183,8 +170,7 @@ static void put_glyph(struct grid *g, uint32_t r, uint32_t c, uint32_t cp, int w
 }
 
 /* Clip clamped to the grid. Returns false if empty. */
-static bool clamp_clip(const struct grid *g, struct rect *c)
-{
+static bool clamp_clip(const struct grid *g, struct rect *c) {
     if (c->row >= g->rows || c->col >= g->cols)
         return false;
     if (c->rows > g->rows - c->row)
@@ -197,8 +183,7 @@ static bool clamp_clip(const struct grid *g, struct rect *c)
 /* Draws cp at clip-relative col on an already validated row; returns columns
  * consumed (a wide char that doesn't fit becomes a space), 0 if nothing fits. */
 static uint32_t draw_one(struct grid *g, struct rect clip, uint32_t r, uint32_t col, uint32_t cp,
-                         struct axon_style s)
-{
+                         struct axon_style s) {
     int w;
     cp = sanitize(cp, &w);
     if (w == 0)
@@ -214,8 +199,7 @@ static uint32_t draw_one(struct grid *g, struct rect clip, uint32_t r, uint32_t 
 }
 
 uint32_t grid_text(struct grid *g, struct rect clip, uint32_t row, uint32_t col, const char *utf8,
-                   size_t len, struct axon_style s)
-{
+                   size_t len, struct axon_style s) {
     if (!clamp_clip(g, &clip) || row >= clip.rows)
         return 0;
     uint32_t written = 0;
@@ -232,8 +216,7 @@ uint32_t grid_text(struct grid *g, struct rect clip, uint32_t row, uint32_t col,
 }
 
 void grid_fill(struct grid *g, struct rect clip, uint32_t row, uint32_t col, uint32_t rows,
-               uint32_t cols, uint32_t cp, struct axon_style s)
-{
+               uint32_t cols, uint32_t cp, struct axon_style s) {
     if (!clamp_clip(g, &clip))
         return;
     int w;
@@ -255,18 +238,15 @@ void grid_fill(struct grid *g, struct rect clip, uint32_t row, uint32_t col, uin
 
 /* ---- diff ---- */
 
-static bool style_eq(const struct axon_style *a, const struct axon_style *b)
-{
+static bool style_eq(const struct axon_style *a, const struct axon_style *b) {
     return a->fg == b->fg && a->bg == b->bg && a->attrs == b->attrs;
 }
 
-static bool cell_eq(const struct cell *a, const struct cell *b)
-{
+static bool cell_eq(const struct cell *a, const struct cell *b) {
     return a->cp == b->cp && a->width == b->width && style_eq(&a->style, &b->style);
 }
 
-static void emit_sgr(struct outbuf *o, const struct axon_style *s)
-{
+static void emit_sgr(struct outbuf *o, const struct axon_style *s) {
     out_puts(o, "\x1b[0");
     if (s->attrs & AXON_ATTR_BOLD)
         out_puts(o, ";1");
@@ -290,8 +270,7 @@ static void emit_sgr(struct outbuf *o, const struct axon_style *s)
     out_puts(o, "m");
 }
 
-void grid_diff(const struct grid *front, const struct grid *back, struct outbuf *o)
-{
+void grid_diff(const struct grid *front, const struct grid *back, struct outbuf *o) {
     bool full = !front || front->rows != back->rows || front->cols != back->cols;
     struct axon_style last = DEFAULT_STYLE;
     bool have_last = false;

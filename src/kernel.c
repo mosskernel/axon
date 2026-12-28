@@ -1,13 +1,6 @@
 #define _GNU_SOURCE
 #include "kernel.h"
 
-#include "axon/buffer.h"
-#include "buffer.h"
-#include "config.h"
-#include "diag.h"
-#include "loop.h"
-#include "tty.h"
-
 #include <errno.h>
 #include <locale.h>
 #include <poll.h>
@@ -16,23 +9,30 @@
 #include <string.h>
 #include <unistd.h>
 
+#include "axon/buffer.h"
+#include "buffer.h"
+#include "config.h"
+#include "diag.h"
+#include "loop.h"
+#include "tty.h"
+
 #define USAGE "usage: axon [--plugin-dir DIR] [--version] [FILE]\n"
 #define KEY_BATCH 256
 
 static const struct axon_service_decl kernel_provides[] = {
-    {AXON_BUFFER_SERVICE, AXON_BUFFER_MAJOR, AXON_BUFFER_MINOR},
-    {AXON_VIEW_SERVICE, AXON_VIEW_MAJOR, AXON_VIEW_MINOR},
-    {0},
+        {AXON_BUFFER_SERVICE, AXON_BUFFER_MAJOR, AXON_BUFFER_MINOR},
+        {AXON_VIEW_SERVICE, AXON_VIEW_MAJOR, AXON_VIEW_MINOR},
+        {0},
 };
 
 static const struct axon_plugin_desc kernel_desc = {
-    .size = sizeof(struct axon_plugin_desc),
-    .abi_major = AXON_ABI_MAJOR,
-    .abi_minor = AXON_ABI_MINOR,
-    .name = "axon",
-    .version = AXON_VERSION,
-    .priority = INT32_MIN,
-    .provides = kernel_provides,
+        .size = sizeof(struct axon_plugin_desc),
+        .abi_major = AXON_ABI_MAJOR,
+        .abi_minor = AXON_ABI_MINOR,
+        .name = "axon",
+        .version = AXON_VERSION,
+        .priority = INT32_MIN,
+        .provides = kernel_provides,
 };
 
 /* ---- output ---- */
@@ -166,7 +166,7 @@ static int save_cmd(const struct axon_host *h, const char *args, void *ud) {
     (void)args;
     (void)ud;
     const struct axon_service_ref *ref =
-        h->get(h, AXON_BUFFER_SERVICE, AXON_BUFFER_MAJOR, AXON_BUFFER_MINOR);
+            h->get(h, AXON_BUFFER_SERVICE, AXON_BUFFER_MAJOR, AXON_BUFFER_MINOR);
     if (!ref)
         return AXON_ERR;
     const struct axon_buffer_v1 *vt = ref->vtable;

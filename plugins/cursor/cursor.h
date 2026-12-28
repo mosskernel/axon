@@ -17,7 +17,7 @@ extern "C" {
 struct axon_cursor_v1 {
     uint32_t size;
     axon_pos (*get)(void *self);
-    void (*set)(void *self, axon_pos p);                     /* clamps like move */
+    void (*set)(void *self, axon_pos p);                      /* clamps like move */
     void (*move)(void *self, int64_t dlines, int64_t dchars); /* vertical first, then horizontal */
     /* 1.1 */
     /* Let the cursor sit after a line's last character (insert mode). Turning

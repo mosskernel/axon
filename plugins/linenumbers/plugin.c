@@ -1,11 +1,11 @@
+#include <stdlib.h>
+#include <string.h>
+
 #include "axon/axon.h"
 #include "axon/buffer.h"
 #include "axon/view.h"
 #include "cursor/cursor.h"
 #include "format.h"
-
-#include <stdlib.h>
-#include <string.h>
 
 static uint32_t gutter_width = 4;
 static bool relative = false;
@@ -79,10 +79,10 @@ static int linenumbers_init(const struct axon_host *h, void **ctx) {
     if (!S.buffer || !S.view || !S.cursor)
         return AXON_ERR;
     struct axon_region_spec spec = {
-        .size = sizeof(struct axon_region_spec),
-        .kind = AXON_REGION_EDGE,
-        .edge = AXON_EDGE_LEFT,
-        .thickness = gutter_width,
+            .size = sizeof(struct axon_region_spec),
+            .kind = AXON_REGION_EDGE,
+            .edge = AXON_EDGE_LEFT,
+            .thickness = gutter_width,
     };
     if (h->claim_region(h, &spec, draw, NULL) < 0)
         return AXON_ERR;
@@ -93,20 +93,20 @@ static int linenumbers_init(const struct axon_host *h, void **ctx) {
 }
 
 static const struct axon_service_decl deps[] = {
-    {AXON_CURSOR_SERVICE, AXON_CURSOR_MAJOR, AXON_CURSOR_MINOR},
-    {AXON_BUFFER_SERVICE, AXON_BUFFER_MAJOR, AXON_BUFFER_MINOR},
-    {AXON_VIEW_SERVICE, AXON_VIEW_MAJOR, AXON_VIEW_MINOR},
-    {0}};
+        {AXON_CURSOR_SERVICE, AXON_CURSOR_MAJOR, AXON_CURSOR_MINOR},
+        {AXON_BUFFER_SERVICE, AXON_BUFFER_MAJOR, AXON_BUFFER_MINOR},
+        {AXON_VIEW_SERVICE, AXON_VIEW_MAJOR, AXON_VIEW_MINOR},
+        {0}};
 
 AXON_PLUGIN = {
-    .size = sizeof(struct axon_plugin_desc),
-    .abi_major = AXON_ABI_MAJOR,
-    .abi_minor = AXON_ABI_MINOR,
-    .name = "linenumbers",
-    .version = "0.1",
-    /* Edge strips are laid out from the outside in, highest priority first.
-     * Below the statusline's 0, so the gutter only spans the text area. */
-    .priority = -10,
-    .deps = deps,
-    .init = linenumbers_init,
+        .size = sizeof(struct axon_plugin_desc),
+        .abi_major = AXON_ABI_MAJOR,
+        .abi_minor = AXON_ABI_MINOR,
+        .name = "linenumbers",
+        .version = "0.1",
+        /* Edge strips are laid out from the outside in, highest priority first.
+         * Below the statusline's 0, so the gutter only spans the text area. */
+        .priority = -10,
+        .deps = deps,
+        .init = linenumbers_init,
 };

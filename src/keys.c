@@ -6,7 +6,9 @@
 
 #define REPLACEMENT 0xFFFD
 
-enum status { NEED_MORE, KEY, DROP };
+enum status { NEED_MORE,
+              KEY,
+              DROP };
 
 struct result {
     enum status st;
@@ -14,18 +16,15 @@ struct result {
     struct axon_key_event ev;
 };
 
-static unsigned char *data_of(struct keydec *d)
-{
+static unsigned char *data_of(struct keydec *d) {
     return d->heap ? d->heap : d->buf;
 }
 
-static struct result key(size_t used, uint32_t code, uint32_t cp, uint32_t mods)
-{
+static struct result key(size_t used, uint32_t code, uint32_t cp, uint32_t mods) {
     return (struct result){KEY, used, {code, cp, mods}};
 }
 
-static struct result decode_utf8(const unsigned char *p, size_t len)
-{
+static struct result decode_utf8(const unsigned char *p, size_t len) {
     unsigned char b = p[0];
     size_t need;
     uint32_t cp;
@@ -63,14 +62,12 @@ static struct result decode_utf8(const unsigned char *p, size_t len)
     return key(need, AXON_KEY_CHAR, cp, 0);
 }
 
-static uint32_t mods_from_param(unsigned v)
-{
+static uint32_t mods_from_param(unsigned v) {
     return v >= 1 ? (uint32_t)(v - 1) & 7u : 0;
 }
 
 /* p points just after "ESC ["; len bytes available. */
-static struct result decode_csi(const unsigned char *p, size_t len)
-{
+static struct result decode_csi(const unsigned char *p, size_t len) {
     size_t i = 0;
     while (i < len && p[i] >= 0x30 && p[i] <= 0x3F)
         i++;
@@ -98,31 +95,56 @@ static struct result decode_csi(const unsigned char *p, size_t len)
     uint32_t mods = mods_from_param(params[1]);
     uint32_t code = 0;
     switch (fin) {
-    case 'A': code = AXON_KEY_UP; break;
-    case 'B': code = AXON_KEY_DOWN; break;
-    case 'C': code = AXON_KEY_RIGHT; break;
-    case 'D': code = AXON_KEY_LEFT; break;
-    case 'H': code = AXON_KEY_HOME; break;
-    case 'F': code = AXON_KEY_END; break;
-    case '~':
-        switch (params[0]) {
-        case 1: case 7: code = AXON_KEY_HOME; break;
-        case 4: case 8: code = AXON_KEY_END; break;
-        case 5: code = AXON_KEY_PAGE_UP; break;
-        case 6: code = AXON_KEY_PAGE_DOWN; break;
-        case 3: code = AXON_KEY_DELETE; break;
-        default: break;
-        }
-        break;
-    default: break;
+        case 'A':
+            code = AXON_KEY_UP;
+            break;
+        case 'B':
+            code = AXON_KEY_DOWN;
+            break;
+        case 'C':
+            code = AXON_KEY_RIGHT;
+            break;
+        case 'D':
+            code = AXON_KEY_LEFT;
+            break;
+        case 'H':
+            code = AXON_KEY_HOME;
+            break;
+        case 'F':
+            code = AXON_KEY_END;
+            break;
+        case '~':
+            switch (params[0]) {
+                case 1:
+                case 7:
+                    code = AXON_KEY_HOME;
+                    break;
+                case 4:
+                case 8:
+                    code = AXON_KEY_END;
+                    break;
+                case 5:
+                    code = AXON_KEY_PAGE_UP;
+                    break;
+                case 6:
+                    code = AXON_KEY_PAGE_DOWN;
+                    break;
+                case 3:
+                    code = AXON_KEY_DELETE;
+                    break;
+                default:
+                    break;
+            }
+            break;
+        default:
+            break;
     }
     if (code == 0)
         return (struct result){DROP, used, {0, 0, 0}};
     return key(used, code, 0, mods);
 }
 
-static struct result decode_one(const unsigned char *p, size_t len)
-{
+static struct result decode_one(const unsigned char *p, size_t len) {
     unsigned char b = p[0];
     if (b == 0x1B) {
         if (len < 2)
@@ -134,13 +156,26 @@ static struct result decode_one(const unsigned char *p, size_t len)
                 return (struct result){NEED_MORE, 0, {0, 0, 0}};
             uint32_t code = 0;
             switch (p[2]) {
-            case 'A': code = AXON_KEY_UP; break;
-            case 'B': code = AXON_KEY_DOWN; break;
-            case 'C': code = AXON_KEY_RIGHT; break;
-            case 'D': code = AXON_KEY_LEFT; break;
-            case 'H': code = AXON_KEY_HOME; break;
-            case 'F': code = AXON_KEY_END; break;
-            default: break;
+                case 'A':
+                    code = AXON_KEY_UP;
+                    break;
+                case 'B':
+                    code = AXON_KEY_DOWN;
+                    break;
+                case 'C':
+                    code = AXON_KEY_RIGHT;
+                    break;
+                case 'D':
+                    code = AXON_KEY_LEFT;
+                    break;
+                case 'H':
+                    code = AXON_KEY_HOME;
+                    break;
+                case 'F':
+                    code = AXON_KEY_END;
+                    break;
+                default:
+                    break;
             }
             if (code)
                 return key(3, code, 0, 0);
@@ -158,11 +193,18 @@ static struct result decode_one(const unsigned char *p, size_t len)
     if (b >= 0x80)
         return decode_utf8(p, len);
     switch (b) {
-    case 0: return key(1, AXON_KEY_CHAR, ' ', AXON_MOD_CTRL);
-    case 8: case 127: return key(1, AXON_KEY_BACKSPACE, 0, 0);
-    case 9: return key(1, AXON_KEY_TAB, 0, 0);
-    case 10: case 13: return key(1, AXON_KEY_ENTER, 0, 0);
-    default: break;
+        case 0:
+            return key(1, AXON_KEY_CHAR, ' ', AXON_MOD_CTRL);
+        case 8:
+        case 127:
+            return key(1, AXON_KEY_BACKSPACE, 0, 0);
+        case 9:
+            return key(1, AXON_KEY_TAB, 0, 0);
+        case 10:
+        case 13:
+            return key(1, AXON_KEY_ENTER, 0, 0);
+        default:
+            break;
     }
     if (b <= 26)
         return key(1, AXON_KEY_CHAR, 'a' + b - 1, AXON_MOD_CTRL);
@@ -173,8 +215,7 @@ static struct result decode_one(const unsigned char *p, size_t len)
 
 /* Decode up to cap keys; with force, incomplete sequences are resolved. */
 static size_t run(struct keydec *d, struct axon_key_event *out, size_t cap,
-                  bool force)
-{
+                  bool force) {
     unsigned char *p = data_of(d);
     size_t off = 0, count = 0;
     while (off < d->len && count < cap) {
@@ -204,8 +245,7 @@ static size_t run(struct keydec *d, struct axon_key_event *out, size_t cap,
 }
 
 size_t keydec_feed(struct keydec *d, const unsigned char *bytes, size_t n,
-                   struct axon_key_event *out, size_t cap)
-{
+                   struct axon_key_event *out, size_t cap) {
     if (n > 0) {
         size_t need = d->len + n;
         if (need > sizeof d->buf && need > d->cap) {
@@ -226,18 +266,15 @@ size_t keydec_feed(struct keydec *d, const unsigned char *bytes, size_t n,
     return run(d, out, cap, false);
 }
 
-bool keydec_pending(const struct keydec *d)
-{
+bool keydec_pending(const struct keydec *d) {
     return d->len > 0;
 }
 
-size_t keydec_flush(struct keydec *d, struct axon_key_event *out, size_t cap)
-{
+size_t keydec_flush(struct keydec *d, struct axon_key_event *out, size_t cap) {
     return run(d, out, cap, true);
 }
 
-void keydec_free(struct keydec *d)
-{
+void keydec_free(struct keydec *d) {
     free(d->heap);
     d->heap = NULL;
     d->cap = 0;

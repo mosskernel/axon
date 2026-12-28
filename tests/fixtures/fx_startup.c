@@ -1,8 +1,8 @@
-#include "axon/axon.h"
-#include "axon/view.h"
-
 #include <stdio.h>
 #include <string.h>
+
+#include "axon/axon.h"
+#include "axon/view.h"
 
 /* Records view.height() during `startup` and whether `diagnostics` reported its
  * own absolute-row conflict, then shows both in a bottom edge region. */
@@ -49,15 +49,15 @@ static void draw_nothing(const struct axon_host *h, axon_region r, void *ud) {
 static int startup_init(const struct axon_host *h, void **ctx) {
     *ctx = NULL;
     struct axon_region_spec bottom = {
-        .size = sizeof(struct axon_region_spec),
-        .kind = AXON_REGION_EDGE,
-        .edge = AXON_EDGE_BOTTOM,
-        .thickness = 1,
+            .size = sizeof(struct axon_region_spec),
+            .kind = AXON_REGION_EDGE,
+            .edge = AXON_EDGE_BOTTOM,
+            .thickness = 1,
     };
     struct axon_region_spec row = {
-        .size = sizeof(struct axon_region_spec),
-        .kind = AXON_REGION_ROW,
-        .row = 0,
+            .size = sizeof(struct axon_region_spec),
+            .kind = AXON_REGION_ROW,
+            .row = 0,
     };
     if (h->claim_region(h, &bottom, draw_status, NULL) < 0 ||
         h->claim_region(h, &row, draw_nothing, NULL) < 0 ||
@@ -72,11 +72,11 @@ static int startup_init(const struct axon_host *h, void **ctx) {
 static const struct axon_service_decl deps[] = {{AXON_VIEW_SERVICE, AXON_VIEW_MAJOR, 0}, {0}};
 
 AXON_PLUGIN = {
-    .size = sizeof(struct axon_plugin_desc),
-    .abi_major = AXON_ABI_MAJOR,
-    .abi_minor = AXON_ABI_MINOR,
-    .name = "fx_startup",
-    .version = "0.1",
-    .deps = deps,
-    .init = startup_init,
+        .size = sizeof(struct axon_plugin_desc),
+        .abi_major = AXON_ABI_MAJOR,
+        .abi_minor = AXON_ABI_MINOR,
+        .name = "fx_startup",
+        .version = "0.1",
+        .deps = deps,
+        .init = startup_init,
 };

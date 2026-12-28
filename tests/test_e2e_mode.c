@@ -1,9 +1,11 @@
 #define _GNU_SOURCE
-#include "pty_run.h"
 #include "test.h"
+
 #include <stdlib.h>
 #include <sys/wait.h>
 #include <unistd.h>
+
+#include "pty_run.h"
 
 #define TIMEOUT_MS 5000
 
@@ -37,10 +39,10 @@ TEST(e2e_mode_switch_and_fallthrough) {
     char *dir = mode_dir();
     const char *argv[] = {AXON_BIN, "--plugin-dir", dir, file_path, NULL};
     struct pty_step steps[] = {
-        {.wait_for = "MODE=normal", .input = "q", .len = 1},
-        {.delay_ms = 100, .input = "i", .len = 1},
-        {.wait_for = SHOWN("insert"), .input = "\x1b", .len = 1},
-        {.wait_for = SHOWN("normal"), .input = "\x03", .len = 1},
+            {.wait_for = "MODE=normal", .input = "q", .len = 1},
+            {.delay_ms = 100, .input = "i", .len = 1},
+            {.wait_for = SHOWN("insert"), .input = "\x1b", .len = 1},
+            {.wait_for = SHOWN("normal"), .input = "\x03", .len = 1},
     };
     struct pty_result r = pty_run(argv, 24, 80, steps, 4, TIMEOUT_MS);
     CHECK(exited_ok(&r));
@@ -56,8 +58,8 @@ TEST(e2e_mode_insert_quits) {
     char *dir = mode_dir();
     const char *argv[] = {AXON_BIN, "--plugin-dir", dir, file_path, NULL};
     struct pty_step steps[] = {
-        {.wait_for = PTY_READY, .input = "i", .len = 1},
-        {.wait_for = SHOWN("insert"), .input = "q", .len = 1},
+            {.wait_for = PTY_READY, .input = "i", .len = 1},
+            {.wait_for = SHOWN("insert"), .input = "q", .len = 1},
     };
     struct pty_result r = pty_run(argv, 24, 80, steps, 2, TIMEOUT_MS);
     CHECK(exited_ok(&r));

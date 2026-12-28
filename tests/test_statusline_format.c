@@ -1,5 +1,6 @@
-#include "statusline/format.h"
 #include "test.h"
+
+#include "statusline/format.h"
 
 TEST(statusline_basename) {
     char buf[64];

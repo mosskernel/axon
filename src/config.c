@@ -1,9 +1,11 @@
 #include "config.h"
-#include "diag.h"
+
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include "diag.h"
 
 struct entry {
     char *section;

@@ -12,4 +12,6 @@ static_assert(offsetof(axon_view_v1, size) == 0, "view size first");
 static_assert(offsetof(axon_plugin_desc, size) == 0, "plugin desc size first");
 static_assert(offsetof(axon_region_spec, size) == 0, "region spec size first");
 
-int main() { return 0; }
+int main() {
+    return 0;
+}

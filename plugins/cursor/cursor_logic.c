@@ -1,6 +1,8 @@
 #include "cursor_logic.h"
 
-static int is_cont(char c) { return ((unsigned char)c & 0xC0) == 0x80; }
+static int is_cont(char c) {
+    return ((unsigned char)c & 0xC0) == 0x80;
+}
 
 /* Length of the line without a trailing \r. */
 static size_t eff_len(struct axon_line l) {
@@ -88,7 +90,8 @@ void cursor_set(struct cursor_state *s, const struct axon_buffer_v1 *b, void *bs
     struct axon_line l = b->line(bself, id, s->pos.line);
     size_t last = last_index(s, l);
     size_t col = p.col > eff_len(l) ? eff_len(l) : p.col;
-    while (col > 0 && col < eff_len(l) && is_cont(l.utf8[col])) col--; /* start of the codepoint */
+    while (col > 0 && col < eff_len(l) && is_cont(l.utf8[col]))
+        col--; /* start of the codepoint */
     size_t idx = cursor_codepoint_index(l.utf8, eff_len(l), col);
     if (idx > last) idx = last;
     s->pos.col = byte_of_index(l, idx);

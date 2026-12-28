@@ -1,7 +1,5 @@
 #include "loader.h"
 
-#include "diag.h"
-
 #include <dirent.h>
 #include <dlfcn.h>
 #include <errno.h>
@@ -10,9 +8,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "diag.h"
+
 /* The smallest descriptor this kernel understands: through `deinit`, the last
  * member of ABI 0.1. It stays fixed as the struct grows. */
-#define DESC_MIN_SIZE                                                                     \
+#define DESC_MIN_SIZE \
     (offsetof(struct axon_plugin_desc, deinit) + sizeof(((struct axon_plugin_desc *)0)->deinit))
 
 #define DECLS(list) for (const struct axon_service_decl *d = (list); d && d->name; d++)
@@ -23,13 +23,16 @@ static bool decl_is(const struct axon_service_decl *d, const char *name, uint32_
 
 /* Does c provide or replace name v<major> with minor >= min_minor? */
 static bool offers(const struct candidate *c, const char *name, uint32_t major, uint32_t min_minor) {
-    DECLS(c->desc->provides) if (decl_is(d, name, major) && d->minor >= min_minor) return true;
-    DECLS(c->desc->replaces) if (decl_is(d, name, major) && d->minor >= min_minor) return true;
+    DECLS(c->desc->provides)
+    if (decl_is(d, name, major) && d->minor >= min_minor) return true;
+    DECLS(c->desc->replaces)
+    if (decl_is(d, name, major) && d->minor >= min_minor) return true;
     return false;
 }
 
 static bool provides_only(const struct candidate *c, const char *name, uint32_t major) {
-    DECLS(c->desc->provides) if (decl_is(d, name, major)) return true;
+    DECLS(c->desc->provides)
+    if (decl_is(d, name, major)) return true;
     return false;
 }
 
@@ -266,8 +269,10 @@ size_t loader_resolve(const struct candidate *c, size_t n, const struct config *
             if (!alive[i])
                 continue;
             const struct axon_service_decl *missing = NULL;
-            DECLS(c[i].desc->deps) if (!missing && !alive_offer(c, n, alive, i, d, true)) missing = d;
-            DECLS(c[i].desc->wraps) if (!missing && !alive_offer(c, n, alive, i, d, false)) missing = d;
+            DECLS(c[i].desc->deps)
+            if (!missing && !alive_offer(c, n, alive, i, d, true)) missing = d;
+            DECLS(c[i].desc->wraps)
+            if (!missing && !alive_offer(c, n, alive, i, d, false)) missing = d;
             if (missing) {
                 diag_add("%s skipped: %s v%u missing", c[i].desc->name, missing->name,
                          missing->major);
@@ -285,9 +290,12 @@ size_t loader_resolve(const struct candidate *c, size_t n, const struct config *
             if (!alive[j] || j == i)
                 continue;
             bool e = false;
-            DECLS(c[i].desc->deps) if (offers(&c[j], d->name, d->major, d->minor)) e = true;
-            DECLS(c[i].desc->replaces) if (provides_only(&c[j], d->name, d->major)) e = true;
-            DECLS(c[i].desc->wraps) if (offers(&c[j], d->name, d->major, 0)) e = true;
+            DECLS(c[i].desc->deps)
+            if (offers(&c[j], d->name, d->major, d->minor)) e = true;
+            DECLS(c[i].desc->replaces)
+            if (provides_only(&c[j], d->name, d->major)) e = true;
+            DECLS(c[i].desc->wraps)
+            if (offers(&c[j], d->name, d->major, 0)) e = true;
             if (e && !edge[j * n + i]) {
                 edge[j * n + i] = true;
                 indeg[i]++;

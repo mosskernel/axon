@@ -1,8 +1,10 @@
-#include "loop.h"
 #include "test.h"
+
 #include <poll.h>
 #include <pthread.h>
 #include <unistd.h>
+
+#include "loop.h"
 
 static int hits, revents_seen, fires;
 static struct loop *g_loop;
@@ -42,7 +44,8 @@ TEST(loop_timer_once) {
     fires = 0;
     int64_t id = loop_timer(l, 10, false, on_timer, NULL);
     CHECK(id >= 1);
-    for (int i = 0; i < 3; i++) loop_run_once(l, 50);
+    for (int i = 0; i < 3; i++)
+        loop_run_once(l, 50);
     CHECK_INT(fires, 1);
     loop_free(l);
 }
@@ -58,7 +61,8 @@ TEST(loop_timer_repeat_cancel) {
     g_loop = l;
     fires = 0;
     rep_id = loop_timer(l, 5, true, on_repeat, NULL);
-    for (int i = 0; i < 12; i++) loop_run_once(l, 20);
+    for (int i = 0; i < 12; i++)
+        loop_run_once(l, 20);
     CHECK_INT(fires, 3);
     loop_free(l);
 }
@@ -72,7 +76,8 @@ static void on_post(void *ud) {
     ran++;
 }
 static void *poster(void *arg) {
-    for (int i = 0; i < 100; i++) loop_post(arg, on_post, NULL);
+    for (int i = 0; i < 100; i++)
+        loop_post(arg, on_post, NULL);
     return NULL;
 }
 
@@ -82,7 +87,8 @@ TEST(loop_post_from_thread) {
     ran = wrong_thread = 0;
     pthread_t t;
     CHECK_INT(pthread_create(&t, NULL, poster, l), 0);
-    for (int i = 0; i < 1000 && ran < 100; i++) loop_run_once(l, 10);
+    for (int i = 0; i < 1000 && ran < 100; i++)
+        loop_run_once(l, 10);
     pthread_join(t, NULL);
     loop_run_once(l, 0);
     CHECK_INT(ran, 100);

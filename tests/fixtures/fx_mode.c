@@ -1,8 +1,8 @@
-#include "axon/axon.h"
-#include "mode/mode.h"
-
 #include <stdio.h>
 #include <string.h>
+
+#include "axon/axon.h"
+#include "mode/mode.h"
 
 /* A two-mode handler for the mode plugin: in normal, `i` enters insert (via the
  * mode.set command); in insert, Esc returns to normal (via the service) and `q`
@@ -67,10 +67,10 @@ static int fx_init(const struct axon_host *h, void **ctx) {
         h->run_command(h, "mode.set", "") != AXON_ERR)
         return AXON_ERR;
     struct axon_region_spec bottom = {
-        .size = sizeof(struct axon_region_spec),
-        .kind = AXON_REGION_EDGE,
-        .edge = AXON_EDGE_BOTTOM,
-        .thickness = 1,
+            .size = sizeof(struct axon_region_spec),
+            .kind = AXON_REGION_EDGE,
+            .edge = AXON_EDGE_BOTTOM,
+            .thickness = 1,
     };
     if (h->claim_region(h, &bottom, draw, NULL) < 0)
         return AXON_ERR;
@@ -82,14 +82,14 @@ static int fx_init(const struct axon_host *h, void **ctx) {
 }
 
 static const struct axon_service_decl deps[] = {
-    {AXON_MODE_SERVICE, AXON_MODE_MAJOR, AXON_MODE_MINOR}, {0}};
+        {AXON_MODE_SERVICE, AXON_MODE_MAJOR, AXON_MODE_MINOR}, {0}};
 
 AXON_PLUGIN = {
-    .size = sizeof(struct axon_plugin_desc),
-    .abi_major = AXON_ABI_MAJOR,
-    .abi_minor = AXON_ABI_MINOR,
-    .name = "fx_mode",
-    .version = "0.1",
-    .deps = deps,
-    .init = fx_init,
+        .size = sizeof(struct axon_plugin_desc),
+        .abi_major = AXON_ABI_MAJOR,
+        .abi_minor = AXON_ABI_MINOR,
+        .name = "fx_mode",
+        .version = "0.1",
+        .deps = deps,
+        .init = fx_init,
 };

@@ -7,30 +7,25 @@
 
 static const struct axon_style PLAIN = {AXON_COLOR_DEFAULT, AXON_COLOR_DEFAULT, 0};
 
-static struct rect full(const struct grid *g)
-{
+static struct rect full(const struct grid *g) {
     return (struct rect){0, 0, g->rows, g->cols};
 }
 
-static struct cell *at(struct grid *g, uint32_t r, uint32_t c)
-{
+static struct cell *at(struct grid *g, uint32_t r, uint32_t c) {
     return &g->cells[(size_t)r * g->cols + c];
 }
 
-static void put(struct grid *g, const char *s, uint32_t row, uint32_t col, struct axon_style st)
-{
+static void put(struct grid *g, const char *s, uint32_t row, uint32_t col, struct axon_style st) {
     grid_text(g, full(g), row, col, s, strlen(s), st);
 }
 
 /* NUL-terminate the output so strstr works */
-static void term(struct outbuf *o)
-{
+static void term(struct outbuf *o) {
     out_puts(o, "");
     o->data[o->len] = 0;
 }
 
-TEST(grid_text_clipped)
-{
+TEST(grid_text_clipped) {
     struct grid g = {0};
     grid_resize(&g, 2, 10);
     struct rect clip = {0, 0, 2, 3};
@@ -42,8 +37,7 @@ TEST(grid_text_clipped)
     grid_free(&g);
 }
 
-TEST(grid_text_offset_clip)
-{
+TEST(grid_text_offset_clip) {
     struct grid g = {0};
     grid_resize(&g, 6, 12);
     struct rect clip = {2, 5, 2, 4};
@@ -55,8 +49,7 @@ TEST(grid_text_offset_clip)
     grid_free(&g);
 }
 
-TEST(grid_text_wide)
-{
+TEST(grid_text_wide) {
     struct grid g = {0};
     grid_resize(&g, 1, 6);
     CHECK_INT(grid_text(&g, full(&g), 0, 1, "\xe6\x97\xa5", 3, PLAIN), 2);
@@ -66,8 +59,7 @@ TEST(grid_text_wide)
     grid_free(&g);
 }
 
-TEST(grid_text_wide_edge)
-{
+TEST(grid_text_wide_edge) {
     struct grid g = {0};
     grid_resize(&g, 1, 6);
     struct rect clip = {0, 0, 1, 3};
@@ -77,19 +69,21 @@ TEST(grid_text_wide_edge)
     grid_free(&g);
 }
 
-TEST(grid_text_control)
-{
+TEST(grid_text_control) {
     struct grid g = {0};
     grid_resize(&g, 1, 6);
-    CHECK_INT(grid_text(&g, full(&g), 0, 0, "a\x01" "b", 3, PLAIN), 3);
+    CHECK_INT(grid_text(&g, full(&g), 0, 0,
+                        "a\x01"
+                        "b",
+                        3, PLAIN),
+              3);
     CHECK_INT(at(&g, 0, 0)->cp, 'a');
     CHECK_INT(at(&g, 0, 1)->cp, '?');
     CHECK_INT(at(&g, 0, 2)->cp, 'b');
     grid_free(&g);
 }
 
-TEST(grid_text_invalid_utf8)
-{
+TEST(grid_text_invalid_utf8) {
     struct grid g = {0};
     grid_resize(&g, 1, 8);
     CHECK_INT(grid_text(&g, full(&g), 0, 0, "\xff", 1, PLAIN), 1);
@@ -104,8 +98,7 @@ TEST(grid_text_invalid_utf8)
     grid_free(&g);
 }
 
-TEST(grid_overwrite_wide_half)
-{
+TEST(grid_overwrite_wide_half) {
     struct grid g = {0};
     grid_resize(&g, 1, 6);
     put(&g, "\xe6\x97\xa5", 0, 1, PLAIN);
@@ -116,8 +109,7 @@ TEST(grid_overwrite_wide_half)
     grid_free(&g);
 }
 
-TEST(grid_diff_identical_empty)
-{
+TEST(grid_diff_identical_empty) {
     struct grid a = {0}, b = {0};
     grid_resize(&a, 3, 5);
     grid_resize(&b, 3, 5);
@@ -129,8 +121,7 @@ TEST(grid_diff_identical_empty)
     grid_free(&b);
 }
 
-TEST(grid_diff_single_change)
-{
+TEST(grid_diff_single_change) {
     struct grid a = {0}, b = {0};
     grid_resize(&a, 5, 10);
     grid_resize(&b, 5, 10);
@@ -143,8 +134,7 @@ TEST(grid_diff_single_change)
     grid_free(&b);
 }
 
-TEST(grid_diff_merges_small_gap)
-{
+TEST(grid_diff_merges_small_gap) {
     struct grid a = {0}, b = {0};
     grid_resize(&a, 1, 20);
     grid_resize(&b, 1, 20);
@@ -159,8 +149,7 @@ TEST(grid_diff_merges_small_gap)
     grid_free(&b);
 }
 
-TEST(grid_diff_far_runs_split)
-{
+TEST(grid_diff_far_runs_split) {
     struct grid a = {0}, b = {0};
     grid_resize(&a, 1, 30);
     grid_resize(&b, 1, 30);
@@ -175,8 +164,7 @@ TEST(grid_diff_far_runs_split)
     grid_free(&b);
 }
 
-TEST(grid_diff_reverse_style)
-{
+TEST(grid_diff_reverse_style) {
     struct grid a = {0}, b = {0};
     grid_resize(&a, 1, 5);
     grid_resize(&b, 1, 5);
@@ -192,8 +180,7 @@ TEST(grid_diff_reverse_style)
     grid_free(&b);
 }
 
-TEST(grid_diff_colors)
-{
+TEST(grid_diff_colors) {
     struct grid a = {0}, b = {0};
     grid_resize(&a, 1, 5);
     grid_resize(&b, 1, 5);
@@ -208,8 +195,7 @@ TEST(grid_diff_colors)
     grid_free(&b);
 }
 
-TEST(grid_diff_wide_continuation)
-{
+TEST(grid_diff_wide_continuation) {
     struct grid a = {0}, b = {0};
     grid_resize(&a, 1, 6);
     grid_resize(&b, 1, 6);
@@ -225,8 +211,7 @@ TEST(grid_diff_wide_continuation)
     grid_free(&b);
 }
 
-TEST(grid_diff_size_mismatch_full)
-{
+TEST(grid_diff_size_mismatch_full) {
     struct grid a = {0}, b = {0};
     grid_resize(&a, 2, 2);
     grid_resize(&b, 3, 3);
@@ -248,8 +233,7 @@ TEST(grid_diff_size_mismatch_full)
     grid_free(&b);
 }
 
-int main(void)
-{
+int main(void) {
     setlocale(LC_CTYPE, "C.UTF-8");
     RUN(grid_text_clipped);
     RUN(grid_text_offset_clip);

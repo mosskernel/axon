@@ -1,8 +1,10 @@
+#include "test.h"
+
+#include <axon/axon.h>
+
 #include "config.h"
 #include "diag.h"
 #include "registry.h"
-#include "test.h"
-#include <axon/axon.h>
 
 struct fvt {
     uint32_t size;

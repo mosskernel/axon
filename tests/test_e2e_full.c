@@ -1,9 +1,11 @@
 #define _GNU_SOURCE
-#include "pty_run.h"
 #include "test.h"
+
 #include <stdlib.h>
 #include <sys/wait.h>
 #include <unistd.h>
+
+#include "pty_run.h"
 
 #define TIMEOUT_MS 5000
 
@@ -39,7 +41,8 @@ static void check_bottom_row(const struct pty_result *r, const char *expect) {
     if (p) {
         p += 7;
         if (p[0] == '\x1b' && p[1] == '[') { /* skip one SGR */
-            while (*p && *p != 'm') p++;
+            while (*p && *p != 'm')
+                p++;
             if (*p) p++;
         }
         CHECK(strncmp(p, expect, strlen(expect)) == 0);
@@ -73,7 +76,7 @@ TEST(e2e_full_statusline_without_mode) {
  * normal, where `j` moves again. */
 TEST(e2e_full_statusline_mode_switch) {
     char *dir = pty_plugin_dir(
-        (const char *[]){"cursor", "mode", "motions", "insert", "statusline", NULL});
+            (const char *[]){"cursor", "mode", "motions", "insert", "statusline", NULL});
     const char *argv[] = {AXON_BIN, "--plugin-dir", dir, path, NULL};
     struct pty_step steps[] = {{.wait_for = "NORMAL", .input = "i", .len = 1},
                                {.wait_for = "INSERT", .input = "\x1b", .len = 1},
