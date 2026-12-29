@@ -12,8 +12,8 @@
   <img alt="C23" src="https://img.shields.io/badge/C-23-006A63?style=flat-square">
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-903F00?style=flat-square"></a>
   <a href="https://axon.twankuipers.nl"><img alt="docs" src="https://img.shields.io/badge/docs-axon.twankuipers.nl-006A63?style=flat-square"></a>
-  <a href="https://github.com/twanman1412/axon/actions/workflows/ci.yml"><img alt="build" src="https://img.shields.io/github/actions/workflow/status/twanman1412/axon/ci.yml?branch=master&label=build&labelColor=903F00&style=flat-square"></a>
-  <a href="https://github.com/twanman1412/axon/actions/workflows/docs.yml"><img alt="docs build" src="https://img.shields.io/github/actions/workflow/status/twanman1412/axon/docs.yml?branch=master&label=docs%20build&labelColor=903F00&style=flat-square"></a>
+  <a href="https://github.com/mosskernel/axon/actions/workflows/ci.yml"><img alt="build" src="https://img.shields.io/github/actions/workflow/status/mosskernel/axon/ci.yml?branch=master&label=build&labelColor=903F00&style=flat-square"></a>
+  <a href="https://github.com/mosskernel/axon/actions/workflows/docs.yml"><img alt="docs build" src="https://img.shields.io/github/actions/workflow/status/mosskernel/axon/docs.yml?branch=master&label=docs%20build&labelColor=903F00&style=flat-square"></a>
 </p>
 
 ## What it is
@@ -38,7 +38,7 @@ make dev-setup
 notch run dev -- FILE
 ```
 
-`make dev-setup` installs [notch](https://github.com/twanman1412/notch-cli) in
+`make dev-setup` installs [notch](https://github.com/mosskernel/notch-cli) in
 `~/.local/bin`, which must be on your `PATH`. `notch project` lists what else it
 can run. Plain CMake works too:
 

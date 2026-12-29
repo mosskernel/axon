@@ -240,7 +240,7 @@ def tokens(pub):
 
 # ---------------------------------------------------------------- components
 
-REPO_BLOB = "https://github.com/twanman1412/axon/blob/master/examples/"
+REPO_BLOB = "https://github.com/mosskernel/axon/blob/master/examples/"
 
 
 def page_html(pub, rel):
