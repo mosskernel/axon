@@ -1,6 +1,6 @@
 [project]
 name = "axon"
-version = "0.1.0"
+version = "0.2.0"
 description = "A terminal-editor kernel where everything is a plugin"
 
 [targets.build]
