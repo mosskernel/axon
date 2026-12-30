@@ -1,6 +1,6 @@
 # 0001. Separate Projects for the kernel and the plugins
 
-- **Status:** Accepted
+- **Status:** Implemented
 - **Date:** 2026-12-30
 
 Terms with a capital, such as Project, Target and Version, are those of
@@ -157,6 +157,12 @@ Each has a `.sha256` file next to it. `<target>` is `linux-x86_64` or `linux-arm
 - **Assumption:** `uses` follows the major Version of a Project. The ABI and service versions stay in
   the code, and the kernel checks those when it loads a plugin.
 - **Assumption:** the work is one `build` commit, which raises no Version by itself.
+- **The docs checks cover the split.** `check_site.py` fails when a page names a repository path that
+  doesn't exist, or when a bundled plugin isn't documented.
+- **axon's v0.2.0 archive still holds the plugins**, because this work releases no new axon.
+  `getting-started.md` says so until a newer axon is out.
+- **Known limitation:** packaging on arm64 and a real upload are first seen at the next release. The
+  `artifacts` job ran only with act, on x86-64 and with a fake `gh`.
 - **Known limitation:** notch can't see a new compiler. Use `--force` after changing it.
 
 Readings made while planning, where the text above leaves room:
