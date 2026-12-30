@@ -158,6 +158,23 @@ Each has a `.sha256` file next to it. `<target>` is `linux-x86_64` or `linux-arm
 - **Assumption:** the work is one `build` commit, which raises no Version by itself.
 - **Known limitation:** notch can't see a new compiler. Use `--force` after changing it.
 
+Readings made while planning, where the text above leaves room:
+
+- **Shared CMake code is in `cmake/axon.cmake`**: the warnings, reading a Version, and how to add a plugin
+  or a test. It is an Input of every Project, so changing it builds everything again.
+- **A Project's Inputs are everything in its folder**, except `build/` and `dist/`, plus the files outside it
+  that it reads. A changed `CHANGELOG.md` thus builds once more than needed, but no new file is forgotten.
+- **The examples are Inputs of axon**, which builds them. So changing one also runs `e2e` again.
+- **Plugin Versions are tested in `e2e`**, by a new test `test_plugin_versions`, because `insert`, `linenumbers`
+  and `motions` have no `test`. The build gives a plugin its Version as `AXON_PLUGIN_VERSION`.
+- **With plain CMake**, each Project's own build files are in `build/projects/`, so that `build/plugins/` holds
+  only plugins.
+- **`make dev-setup` looks at the notch on the `PATH`**, and without one at that in the install folder. When
+  it installs one while the `PATH` still finds an older one first, it warns.
+- **The release workflow has one job for each released Project on each platform.**
+- **The docs name headers by their path in the repository**, such as `kernel/include/axon/axon.h`. In an
+  archive the same file is `include/axon/axon.h`.
+
 ## Acceptance criteria
 
 Workspace and Versions:
