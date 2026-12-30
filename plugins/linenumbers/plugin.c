@@ -103,7 +103,7 @@ AXON_PLUGIN = {
         .abi_major = AXON_ABI_MAJOR,
         .abi_minor = AXON_ABI_MINOR,
         .name = "linenumbers",
-        .version = "0.1",
+        .version = AXON_PLUGIN_VERSION,
         /* Edge strips are laid out from the outside in, highest priority first.
          * Below the statusline's 0, so the gutter only spans the text area. */
         .priority = -10,

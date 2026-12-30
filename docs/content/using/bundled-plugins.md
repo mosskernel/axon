@@ -1,12 +1,13 @@
 +++
 title = "Bundled plugins"
-description = "What cursor, motions and statusline add, and what they register."
+description = "What each of the six bundled plugins adds, and what it registers."
 weight = 30
 +++
 
-The kernel on its own shows the file and loads plugins. Three plugins in the
+The kernel on its own shows the file and loads plugins. Six plugins in the
 repository's `plugins/` directory turn it into something you can move around
-in. They build to `build/plugins/cursor.so`, `motions.so` and `statusline.so`.
+and type in. They build to `build/plugins/`, such as `build/plugins/cursor.so`,
+and each has its own [releases](@/getting-started.md#install-a-release).
 Each is an ordinary plugin: you can disable or replace any of them.
 
 | Plugin | Needs | Adds |
@@ -14,19 +15,20 @@ Each is an ordinary plugin: you can disable or replace any of them.
 | `cursor` | `buffer`, `view` | The cursor and the `cursor` service. |
 | `motions` | `cursor`, `mode` | `h` `j` `k` `l`, `i`, `q` and `Ctrl-S` in normal mode. |
 | `statusline` | `cursor`, `buffer` | A status line on the bottom edge, with the mode when `mode` is loaded. |
+| `linenumbers` | `cursor`, `buffer`, `view` | Line numbers next to the text. |
 | `mode` | — | Editing modes and the `mode` service. |
 | `insert` | `mode`, `buffer`, `cursor` | Typing in insert mode; `Esc` returns to normal. |
 
-`motions` and `statusline` need `cursor`. Without it they are skipped with
-a `cursor v1 missing` [diagnostic](@/using/diagnostics.md). `motions` and
-`insert` need `mode` in the same way, and `insert` needs `cursor` too.
+`motions`, `statusline` and `linenumbers` need `cursor`. Without it they are
+skipped with a `cursor v1 missing` [diagnostic](@/using/diagnostics.md).
+`motions` and `insert` need `mode` in the same way, and `insert` needs `cursor` too.
 
 ## cursor
 
 Holds the cursor position, keeps it inside the buffer, scrolls the view so it
 stays visible and places the terminal cursor. It has no key bindings.
 
-- Provides the service `cursor`, version 1.0 (`struct axon_cursor_v1` in
+- Provides the service `cursor`, version 1.1 (`struct axon_cursor_v1` in
   `plugins/cursor/cursor.h`): `get`, `set` and `move`. `move` goes vertically
   first, then horizontally. `set` clamps like `move`.
 - Registers the commands `cursor.up`, `cursor.down`, `cursor.left` and
@@ -73,6 +75,23 @@ looked up when drawing, not declared as a dependency.
 started without a file. `LINE` and `COL` start at 1 and follow the cursor;
 `COL` counts characters, not bytes. The line is redrawn on `cursor.moved` and
 on `resize`, and on `mode.changed`.
+
+## linenumbers
+
+Claims a region on the left edge and draws the number of each line in it, with
+a `│` after it. The number of the cursor's line is bold and green. It is
+redrawn on `cursor.moved` and on `resize`. Its priority is `-10`, so the status
+line keeps the full width of the screen.
+
+It reads two keys from `[plugin.linenumbers]`:
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `gutter_width` | `4` | Width in columns, with the `│`: a number from 2 to 32. A longer line number keeps its last digits. |
+| `relative` | `false` | `true` shows the distance to the cursor's line instead, which is `0` on that line. |
+
+`relative` also accepts `1` for `true` and `0` for `false`. Any other value logs
+an error, and the plugin is skipped.
 
 ## mode
 
@@ -124,8 +143,9 @@ on leaving it, the cursor steps back one character, onto the last one typed.
 - `cursor` is replaced through its service. Write a plugin that provides
   `cursor` and use [a priority or a `service.cursor` entry](@/using/configuration.md)
   to choose it.
-- `statusline` claims an edge region, and edge regions never conflict: a
-  second status line plugin would stack next to it. To replace it, set
-  `enabled = false` in `[plugin.statusline]` and load the other plugin.
-- `motions` and `insert` provide no service. Disable it the same way and load your own key
-  handler.
+- `mode` is replaced through its service too, `mode`.
+- `statusline` and `linenumbers` claim an edge region, and edge regions never
+  conflict: a second status line plugin would stack next to it. To replace it,
+  set `enabled = false` in `[plugin.statusline]` and load the other plugin.
+- `motions` and `insert` provide no service. Disable them the same way and load
+  your own key handler.

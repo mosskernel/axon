@@ -10,8 +10,7 @@ on:
       - "ROADMAP.md"
       - "README.md"
       - "DESIGN.md"
-      - "include/**"
-      - "src/**"
+      - "kernel/**"
       - "plugins/**"
   pull_request:
     paths:
@@ -21,8 +20,7 @@ on:
       - "ROADMAP.md"
       - "README.md"
       - "DESIGN.md"
-      - "include/**"
-      - "src/**"
+      - "kernel/**"
       - "plugins/**"
   workflow_dispatch:
 

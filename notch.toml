@@ -1,24 +1,20 @@
 [project]
-name = "axon"
-version = "0.2.0"
-description = "A terminal-editor kernel where everything is a plugin"
-
-[targets.build]
-description = "Debug build of axon, its plugins and tests, warnings as errors"
-command = [
-    "cmake -S . -B build/debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DAXON_WARNINGS_AS_ERRORS=ON",
-    "cmake --build build/debug",
-]
+name = "workspace"
+version = "private"
+description = "The kernel, its bundled plugins, the docs and the shared tooling of axon"
 
 [targets.dev]
 description = "Build axon and run it with the bundled plugins; pass a file after --"
-command = "./build/debug/axon --plugin-dir build/debug/plugins"
-depends_on = ["build"]
-
-[targets.test]
-description = "Run every test"
-command = "ctest --test-dir build/debug --output-on-failure --parallel 4"
-depends_on = ["build"]
+command = "./kernel/build/debug/axon --plugin-dir build/debug/plugins"
+depends_on = [
+    "axon/build",
+    "cursor/build",
+    "insert/build",
+    "linenumbers/build",
+    "mode/build",
+    "motions/build",
+    "statusline/build",
+]
 
 [targets.lint]
 description = "Check formatting with clang-format"
@@ -28,10 +24,6 @@ command = "git ls-files -z '*.c' '*.h' '*.cpp' | xargs -0 clang-format --dry-run
 description = "Format every C and C++ file"
 command = "git ls-files -z '*.c' '*.h' '*.cpp' | xargs -0 clang-format -i"
 
-[targets.package]
-description = "Release build, archived in dist/ with a checksum"
-command = "bash scripts/package.sh"
-
 [targets.clean]
-description = "Remove build/ and dist/"
-command = "rm -rf build dist"
+description = "Remove build/, which holds the plugins that the other projects build"
+command = "rm -rf build"

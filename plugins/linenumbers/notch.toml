@@ -1,0 +1,27 @@
+[project]
+name = "linenumbers"
+version = "0.0.0"
+description = "Line numbers next to the text"
+tag = "linenumbers@{version}"
+inputs = ["**", "!build", "!dist", "../../cmake", "../../kernel/include", "../cursor/cursor.h"]
+
+[project.uses]
+axon = "0"
+cursor = "0"
+
+[targets.build]
+description = "Debug build of the plugin, warnings as errors"
+command = [
+    'cmake -S . -B build/debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DAXON_WARNINGS_AS_ERRORS=ON -DAXON_PLUGIN_DIR="$PWD/../../build/debug/plugins"',
+    "cmake --build build/debug",
+]
+inputs = ["@linenumbers"]
+outputs = ["build/debug", "../../build/debug/plugins/linenumbers.so"]
+
+[targets.package]
+description = "Release build of the plugin, archived in dist/ with a checksum"
+command = "bash ../../scripts/package.sh"
+
+[targets.clean]
+description = "Remove build/ and dist/"
+command = "rm -rf build dist"

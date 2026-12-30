@@ -8,8 +8,8 @@ weight = 50
 
 `buffer` holds the text being edited: read it line by line, change it with
 [`replace`](#replace) and write it with [`save`](#save). The kernel provides it
-before any plugin starts, from `include/axon/buffer.h`. Plugins may replace or
-wrap it; `get` returns the outermost layer.
+before any plugin starts, from `kernel/include/axon/buffer.h`. Plugins may
+replace or wrap it; `get` returns the outermost layer.
 
 ```c
 #define AXON_BUFFER_SERVICE "buffer"

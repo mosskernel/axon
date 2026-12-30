@@ -27,7 +27,7 @@ cmake -B build && cmake --build build
 ```
 
 {% <cards> %}
-{% <card title="Getting started" href="@/getting-started.md"> %}Build axon, load the bundled plugins and open a file.{% </card> %}
+{% <card title="Getting started" href="@/getting-started.md"> %}Install or build axon, load the bundled plugins and open a file.{% </card> %}
 {% <card title="Plugins" href="@/plugins/_index.md"> %}Write a plugin against the C ABI.{% </card> %}
 {% <card title="Architecture" href="@/architecture.md"> %}How the kernel loads plugins and routes services, commands and events.{% </card> %}
 {% </cards> %}

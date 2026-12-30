@@ -31,40 +31,38 @@ jobs:
           token: ${{ secrets.RELEASE_TOKEN }}
           draft: true
 
+  # Packages each released Project on each platform, for that Project's own GitHub release.
   # Builds on the oldest supported Ubuntu, because a binary needs the glibc it was
   # built with or a newer one.
   artifacts:
+    name: artifacts (${{ matrix.project.name }}, ${{ matrix.platform.target }})
     needs: release
     strategy:
       fail-fast: false
       matrix:
-        include:
+        project: ${{ fromJSON(needs.release.outputs.projects) }}
+        platform:
           - { os: ubuntu-24.04, target: linux-x86_64 }
           - { os: ubuntu-24.04-arm, target: linux-arm64 }
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.platform.os }}
     defaults:
       run:
         shell: bash
-    env:
-      TAG: ${{ fromJSON(needs.release.outputs.projects)[0].tag }}
+        working-directory: ${{ matrix.project.folder }}
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ matrix.project.tag }}
       - uses: lukka/get-cmake@v4.5.1
-      - name: Install notch
-        env:
-          NOTCH_INSTALL_DIR: ${{ runner.temp }}/notch
-        run: |
-          bash scripts/install-notch.sh
-          echo "$NOTCH_INSTALL_DIR" >> "$GITHUB_PATH"
+      - uses: mosskernel/notch-action/install@v1
       - name: Build the release artifacts
         env:
-          RELEASE_TARGET: ${{ matrix.target }}
+          RELEASE_TARGET: ${{ matrix.platform.target }}
         run: notch run package
       - name: Upload the release artifacts
         env:
           GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          TAG: ${{ matrix.project.tag }}
         run: gh release upload "$TAG" dist/* --clobber
 
   # The condition lets publish run when a job above was skipped, but not when one failed.

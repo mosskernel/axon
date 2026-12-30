@@ -1,0 +1,33 @@
+[project]
+name = "e2e"
+version = "private"
+description = "End-to-end tests of axon with its bundled plugins"
+inputs = ["**", "!build", "!dist", "../../cmake", "../../kernel/include", "../../plugins/mode/mode.h", "../../plugins/*/notch.toml", "../*"]
+
+[targets.build]
+description = "Debug build of the end-to-end tests, warnings as errors, after axon and the plugins"
+command = [
+    'cmake -S . -B build/debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DAXON_WARNINGS_AS_ERRORS=ON -DAXON_BIN="$PWD/../../kernel/build/debug/axon" -DAXON_PLUGIN_DIR="$PWD/../../build/debug/plugins"',
+    "cmake --build build/debug",
+]
+depends_on = [
+    "axon/build",
+    "cursor/build",
+    "insert/build",
+    "linenumbers/build",
+    "mode/build",
+    "motions/build",
+    "statusline/build",
+]
+inputs = ["@e2e"]
+outputs = ["build/debug"]
+
+[targets.test]
+description = "Run the end-to-end tests"
+command = "ctest --test-dir build/debug --output-on-failure --parallel 4"
+depends_on = ["build"]
+inputs = ["@e2e"]
+
+[targets.clean]
+description = "Remove build/ and dist/"
+command = "rm -rf build dist"
