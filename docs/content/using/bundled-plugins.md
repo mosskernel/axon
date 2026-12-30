@@ -90,7 +90,8 @@ It reads two keys from `[plugin.linenumbers]`:
 | `gutter_width` | `4` | Width in columns, with the `│`: a number from 2 to 32. A longer line number keeps its last digits. |
 | `relative` | `false` | `true` shows the distance to the cursor's line instead, which is `0` on that line. |
 
-Any other value logs an error, and the plugin is skipped.
+`relative` also accepts `1` for `true` and `0` for `false`. Any other value logs
+an error, and the plugin is skipped.
 
 ## mode
 
