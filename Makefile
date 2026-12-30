@@ -8,11 +8,8 @@
 dev-setup:
 	@git config core.hooksPath .githooks
 	@bash scripts/install-notch.sh
-	@dir="$${NOTCH_INSTALL_DIR:-$$HOME/.local/bin}"; \
-	case ":$$PATH:" in \
-		*":$${dir%/}:"* | *":$${dir%/}/:"*) ;; \
-		*) echo "warning: $$dir is not on the PATH" >&2 ;; \
-	esac
+	@command -v notch >/dev/null || \
+		echo "warning: $${NOTCH_INSTALL_DIR:-$$HOME/.local/bin} is not on the PATH" >&2
 	@for tool in cmake ninja cc c++ clang-format; do \
 		command -v "$$tool" >/dev/null || echo "warning: $$tool is not installed" >&2; \
 	done

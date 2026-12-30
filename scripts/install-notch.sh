@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Installs the pinned notch, replacing the one that is there. Any failure leaves
-# that one as it was, prints one line on stderr and exits 1.
+# Installs the latest release of notch, unless the one that is there is recent enough for
+# axon. That is the notch on the PATH, or without one the notch in the install folder.
+# Any failure leaves it as it was, prints one line on stderr and exits 1.
 #
-# NOTCH_VERSION is the Version to install, by default the one in .notch-version.
 # NOTCH_INSTALL_DIR is the folder that gets notch, by default ~/.local/bin.
 #
-# Based on notch-cli's scripts/install-notch.sh. Runs on macOS's bash 3.2 and Git for Windows too.
+# Based on notch-action's scripts/install-notch.sh. Runs on macOS's bash 3.2 and Git for Windows too.
 set -euo pipefail
 
+minimum_version=0.4.0
 releases_url=https://github.com/mosskernel/notch-cli/releases
-version_file=$(cd "$(dirname "$0")/.." && pwd)/.notch-version
 temp_dir=
 staging_dir=
 
@@ -42,6 +42,33 @@ detect_platform() {
     echo "$os-$arch"
 }
 
+# Succeeds when the given notch runs and is minimum_version or later.
+is_recent_enough() {
+    local output found minimum i
+    # The braces also silence bash itself, which reports a crash on stderr.
+    { output=$("$1" --version < /dev/null); } 2> /dev/null || return 1
+    [[ $output =~ ^notch\ ([0-9]+)\.([0-9]+)\.([0-9]+) ]] || return 1
+
+    found=("${BASH_REMATCH[@]:1}")
+    IFS=. read -r -a minimum <<< "$minimum_version"
+
+    for i in 0 1 2; do
+        [[ ${found[i]} -eq ${minimum[i]} ]] || break
+    done
+    [[ ${found[i]} -ge ${minimum[i]} ]]
+}
+
+# Prints the Version of the latest published release. It follows the redirect of the
+# releases page, because GitHub's API has a rate limit.
+latest_version() {
+    local url
+    # Offline, curl still prints the URL it was given, so its exit code counts too.
+    url=$(curl -fsLI -o /dev/null -w '%{url_effective}' "$releases_url/latest" 2> /dev/null) || return 1
+    [[ $url == */tag/v?* ]] || return 1
+
+    echo "${url##*/tag/v}"
+}
+
 # download <url> <file>
 download() {
     curl -fsL -o "$2" "$1" 2> /dev/null || fail "cannot download $1"
@@ -56,6 +83,12 @@ checksum() {
     fi | cut -d ' ' -f 1
 }
 
+install_dir=${NOTCH_INSTALL_DIR:-}
+[[ -n $install_dir ]] || install_dir=~/.local/bin
+
+current=$(type -P notch) || current=$install_dir/notch
+! is_recent_enough "$current" || exit 0
+
 platform=$(detect_platform)
 executable=notch
 extension=tar.gz
@@ -68,16 +101,7 @@ case $platform in
     *) fail "no release for $platform; build notch from source" ;;
 esac
 
-version=${NOTCH_VERSION:-}
-if [[ -z $version ]]; then
-    [[ -f $version_file ]] || fail "cannot find $version_file"
-    version=$(tr -d '[:space:]' < "$version_file")
-    [[ -n $version ]] || fail "$version_file is empty"
-fi
-
-install_dir=${NOTCH_INSTALL_DIR:-}
-[[ -n $install_dir ]] || install_dir=~/.local/bin
-
+version=$(latest_version) || fail "cannot find the latest release"
 name=notch-v$version-$platform
 archive=$name.$extension
 archive_url=$releases_url/download/v$version/$archive
@@ -115,3 +139,8 @@ cp "$temp_dir/$name/bin/$executable" "$staged" 2> /dev/null || fail "cannot inst
 mv -f "$staged" "$install_dir/$executable" 2> /dev/null || fail "cannot install in $install_dir"
 
 echo "installed notch $version in $install_dir"
+
+hash -r
+current=$(type -P notch) || exit 0
+is_recent_enough "$current" ||
+    echo "install-notch: warning: the PATH finds the older $current first" >&2
