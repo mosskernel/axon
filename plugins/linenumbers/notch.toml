@@ -1,6 +1,6 @@
 [project]
 name = "linenumbers"
-version = "0.0.0"
+version = "0.1.0"
 description = "Line numbers next to the text"
 tag = "linenumbers@{version}"
 inputs = ["**", "!build", "!dist", "../../cmake", "../../kernel/include", "../cursor/cursor.h"]

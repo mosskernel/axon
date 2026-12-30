@@ -1,6 +1,6 @@
 [project]
 name = "statusline"
-version = "0.0.0"
+version = "0.1.0"
 description = "A status line on the bottom edge"
 tag = "statusline@{version}"
 inputs = ["**", "!build", "!dist", "../../cmake", "../../kernel/include", "../cursor/cursor.h", "../mode/mode.h", "../../tests/test.h"]

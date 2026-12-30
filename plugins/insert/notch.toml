@@ -1,6 +1,6 @@
 [project]
 name = "insert"
-version = "0.0.0"
+version = "0.1.0"
 description = "Typing in insert mode"
 tag = "insert@{version}"
 inputs = ["**", "!build", "!dist", "../../cmake", "../../kernel/include", "../cursor/cursor.h", "../mode/mode.h"]
