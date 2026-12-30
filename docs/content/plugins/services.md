@@ -21,9 +21,9 @@ wrappers on top. Each layer is a vtable and a `self` pointer:
 
 | Service | Version | Struct | Header | Offered by |
 | --- | --- | --- | --- | --- |
-| `buffer` | 1.0 | `struct axon_buffer_v1` | `axon/buffer.h` | the kernel |
+| `buffer` | 1.1 | `struct axon_buffer_v1` | `axon/buffer.h` | the kernel |
 | `view` | 1.0 | `struct axon_view_v1` | `axon/view.h` | the kernel |
-| `cursor` | 1.0 | `struct axon_cursor_v1` | `cursor/cursor.h` | the bundled cursor plugin |
+| `cursor` | 1.1 | `struct axon_cursor_v1` | `cursor/cursor.h` | the bundled cursor plugin |
 
 `buffer` gives read access to the open file, line by line. `view` owns the
 main area of the screen and draws the buffer into it. The member lists are in

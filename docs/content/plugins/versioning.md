@@ -107,7 +107,7 @@ size_t lines_or_zero(const struct axon_service_ref *buf) {
 }
 ```
 
-`buffer` is at 1.0, so `line_count` is from the first minor and needs no
+`line_count` is in `buffer` since 1.0, its first minor, so it needs no
 check; the function shows the pattern for a member added later. Members of a
 service's first minor are always there: every layer fills at least the
 version it was built against.

@@ -32,9 +32,9 @@ AXON_PLUGIN = {
 | Header | Declares |
 | --- | --- |
 | `kernel/include/axon/axon.h` | The descriptor, the host table, keys, events, regions and drawing. |
-| `kernel/include/axon/buffer.h` | The kernel's `buffer` service, version 1.0. |
+| `kernel/include/axon/buffer.h` | The kernel's `buffer` service, version 1.1. |
 | `kernel/include/axon/view.h` | The kernel's `view` service, version 1.0. |
-| `plugins/cursor/cursor.h` | The `cursor` service of the bundled cursor plugin, version 1.0. |
+| `plugins/cursor/cursor.h` | The `cursor` service of the bundled cursor plugin, version 1.1. |
 | `plugins/mode/mode.h` | The `mode` service of the bundled mode plugin, version 1.0. |
 
 The headers are plain C with `extern "C"` guards and depend only on

@@ -28,7 +28,7 @@ skipped with a `cursor v1 missing` [diagnostic](@/using/diagnostics.md).
 Holds the cursor position, keeps it inside the buffer, scrolls the view so it
 stays visible and places the terminal cursor. It has no key bindings.
 
-- Provides the service `cursor`, version 1.0 (`struct axon_cursor_v1` in
+- Provides the service `cursor`, version 1.1 (`struct axon_cursor_v1` in
   `plugins/cursor/cursor.h`): `get`, `set` and `move`. `move` goes vertically
   first, then horizontally. `set` clamps like `move`.
 - Registers the commands `cursor.up`, `cursor.down`, `cursor.left` and
