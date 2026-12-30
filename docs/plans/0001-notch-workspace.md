@@ -476,4 +476,4 @@ quitting in normal mode". Without tests, the description of `build` is "Debug bu
 - **F:** `getting-started.md` notes that axon's v0.2.0 archive still holds the plugins, because this work
   releases no new axon. The note can go after the next axon release.
 - **Spec:** notch 0.4.0 refuses arguments after `--` together with `--all`, so they work for one Project at a
-  time. The sentence about them in the spec's Decisions needs correcting in integration.
+  time. The sentence about them in the spec's Decisions now says so.

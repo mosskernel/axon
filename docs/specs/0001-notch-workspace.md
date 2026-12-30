@@ -148,7 +148,8 @@ Each has a `.sha256` file next to it. `<target>` is `linux-x86_64` or `linux-arm
 - **Plugins start at `0.0.0`**, so the first release makes each `0.1.0`, with a Changelog of its
   whole history and without tags made by hand.
 - **The root has no `build` or `test`.** `--all` runs those of every Project, and `axon/test` the
-  kernel's. Arguments after `--`, such as `-R <regex>`, work for each Project.
+  kernel's. Arguments after `--` work for one Project at a time, such as
+  `notch run axon/test -- -R test_view`: notch 0.4.0 refuses them together with `--all`.
 - **A minimum notch Version, not a pinned one.** The cost is that a new notch release can break CI.
 - **CI uses `--force`**, because a missing input would otherwise hide a failure.
 - **The clean build gets slower**, because each Project configures CMake itself. Skipping unchanged
@@ -179,66 +180,66 @@ Readings made while planning, where the text above leaves room:
 
 Workspace and Versions:
 
-- [ ] The tag `v0.2.0` exists, and the feature branch contains its release.
-- [ ] `notch workspace` lists the nine Projects with the Versions and uses above, and no bundles.
-- [ ] On the feature branch, `notch version --all --dry-run` takes each plugin to 0.1.0, finds
+- [x] The tag `v0.2.0` exists, and the feature branch contains its release.
+- [x] `notch workspace` lists the nine Projects with the Versions and uses above, and no bundles.
+- [x] On the feature branch, `notch version --all --dry-run` takes each plugin to 0.1.0, finds
       nothing to release for axon, and gives no warnings.
 
 In a clone where those Versions are released and tagged:
 
-- [ ] A `feat` that changes `plugins/cursor`, `docs/` and `tests/e2e` raises only `cursor`.
-- [ ] A `fix` that changes only `kernel/` raises only axon, without warnings.
-- [ ] A `feat` that changes only `docs/`, `examples/` or `tests/` raises no Project.
-- [ ] A `feat!` in `kernel/` takes axon to 1.0.0, raises no plugin and warns once for each of the six.
+- [x] A `feat` that changes `plugins/cursor`, `docs/` and `tests/e2e` raises only `cursor`.
+- [x] A `fix` that changes only `kernel/` raises only axon, without warnings.
+- [x] A `feat` that changes only `docs/`, `examples/` or `tests/` raises no Project.
+- [x] A `feat!` in `kernel/` takes axon to 1.0.0, raises no plugin and warns once for each of the six.
       After `axon = "1"` in `cursor`, five warnings are left.
 
 Versions in code:
 
-- [ ] `axon --version` prints the Version in `kernel/notch.toml`. For each plugin, a test reads the
+- [x] `axon --version` prints the Version in `kernel/notch.toml`. For each plugin, a test reads the
       descriptor's `version` from the `.so` and finds the one in its `notch.toml`.
-- [ ] After changing a Version in a `notch.toml`, the next build uses the new one.
+- [x] After changing a Version in a `notch.toml`, the next build uses the new one.
 
 Targets:
 
-- [ ] From a fresh clone, `notch run --all -j auto test` passes. The 23 tests of before the split
+- [x] From a fresh clone, `notch run --all -j auto test` passes. The 23 tests of before the split
       all still run, each in exactly one Project.
-- [ ] Running it again runs nothing: every Target is up to date.
-- [ ] After a change in `plugins/statusline/format.c`, only Targets of `statusline` and `e2e` run.
-- [ ] After a change in `kernel/src/view.c`, only Targets of axon and `e2e` run.
-- [ ] After a change in `plugins/cursor/cursor.h`, `build` runs again for `cursor`, `insert`,
+- [x] Running it again runs nothing: every Target is up to date.
+- [x] After a change in `plugins/statusline/format.c`, only Targets of `statusline` and `e2e` run.
+- [x] After a change in `kernel/src/view.c`, only Targets of axon and `e2e` run.
+- [x] After a change in `plugins/cursor/cursor.h`, `build` runs again for `cursor`, `insert`,
       `linenumbers`, `motions` and `statusline`, but not for `mode`.
-- [ ] After a change in `kernel/include/axon/axon.h`, `build` runs again for every Project that has it.
-- [ ] After `build/debug/plugins/cursor.so` is deleted, `notch run cursor/build` makes it again.
-- [ ] In a fresh clone, `notch run build` in each plugin folder succeeds without building the kernel.
-- [ ] Ten runs in a row of `notch run --all --force -j auto test` pass.
-- [ ] `notch run dev -- FILE` in a fresh clone opens `FILE` with all six plugins loaded.
-- [ ] `notch run axon/test -- -R test_view` runs only that test.
-- [ ] A compiler warning in any Project makes its `build` fail.
-- [ ] `notch run lint` fails for a badly formatted file in `kernel/`, a plugin or `tests/`.
-- [ ] `notch run --all clean` removes every `build/` and `dist/`.
+- [x] After a change in `kernel/include/axon/axon.h`, `build` runs again for every Project that has it.
+- [x] After `build/debug/plugins/cursor.so` is deleted, `notch run cursor/build` makes it again.
+- [x] In a fresh clone, `notch run build` in each plugin folder succeeds without building the kernel.
+- [x] Ten runs in a row of `notch run --all --force -j auto test` pass.
+- [x] `notch run dev -- FILE` in a fresh clone opens `FILE` with all six plugins loaded.
+- [x] `notch run axon/test -- -R test_view` runs only that test.
+- [x] A compiler warning in any Project makes its `build` fail.
+- [x] `notch run lint` fails for a badly formatted file in `kernel/`, a plugin or `tests/`.
+- [x] `notch run --all clean` removes every `build/` and `dist/`.
 
 Plain CMake:
 
-- [ ] The commands in `README.md` build `build/axon`, the plugins in `build/plugins/` and the examples
+- [x] The commands in `README.md` build `build/axon`, the plugins in `build/plugins/` and the examples
       in `build/examples/`, and run all tests of all Projects.
-- [ ] `cmake -S <folder> -B <build folder>` and a build work for `kernel` and each plugin, without notch.
+- [x] `cmake -S <folder> -B <build folder>` and a build work for `kernel` and each plugin, without notch.
 
 Archives and CI:
 
-- [ ] Each archive holds exactly the files above, and its checksum matches.
-- [ ] axon from its archive starts without plugins, and loads all six from their archives when their
+- [x] Each archive holds exactly the files above, and its checksum matches.
+- [x] axon from its archive starts without plugins, and loads all six from their archives when their
       `.so` files are in one plugin folder.
-- [ ] `notch run --all -j auto package` makes all seven archives.
+- [x] `notch run --all -j auto package` makes all seven archives.
 - [ ] For a release of only `cursor`, the release workflow uploads two archives and two checksums to
       its GitHub release. For one of axon and `cursor`, each GitHub release gets only its own.
 - [ ] CI passes on both platforms, and fails when a test in any one Project fails.
 
 Setup and documentation:
 
-- [ ] `make dev-setup` installs notch when it is missing or 0.3.0, and changes nothing when it is
+- [x] `make dev-setup` installs notch when it is missing or 0.3.0, and changes nothing when it is
       0.4.0 or later.
-- [ ] notch 0.3.0 exits 3 in the repository root.
-- [ ] No file in the repository names `.notch-version` or a pinned notch Version, apart from this spec.
-- [ ] `AGENTS.md` and `README.md` describe the layout, Projects, Targets and minimum notch Version.
-- [ ] The docs site explains how to install axon and the plugins from their archives, and what plugin
+- [x] notch 0.3.0 exits 3 in the repository root.
+- [x] No file in the repository names `.notch-version` or a pinned notch Version, apart from this spec.
+- [x] `AGENTS.md` and `README.md` describe the layout, Projects, Targets and minimum notch Version.
+- [x] The docs site explains how to install axon and the plugins from their archives, and what plugin
       Versions mean next to the ABI version. The checks in `docs.yml` pass.
