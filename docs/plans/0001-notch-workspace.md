@@ -2,7 +2,7 @@
 
 - **Spec:** [0001](../specs/0001-notch-workspace.md)
 - **Branch:** `build/notch-workspace`
-- **Status:** Approved
+- **Status:** In progress
 
 Every commit on this branch has type `build`, `ci`, `docs` or `test`, never `feat` or `fix`: notch would
 count those for axon. The core below was tried in a scratch clone, with quick versions of A, B and C: all 23
