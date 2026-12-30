@@ -1,6 +1,6 @@
 [project]
 name = "mode"
-version = "0.0.0"
+version = "0.1.0"
 description = "Editing modes and the mode service"
 tag = "mode@{version}"
 inputs = ["**", "!build", "!dist", "../../cmake", "../../kernel/include", "../../tests/test.h"]

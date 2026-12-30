@@ -1,6 +1,6 @@
 [project]
 name = "motions"
-version = "0.0.0"
+version = "0.1.0"
 description = "Movement and quitting in normal mode"
 tag = "motions@{version}"
 inputs = ["**", "!build", "!dist", "../../cmake", "../../kernel/include", "../cursor/cursor.h", "../mode/mode.h"]

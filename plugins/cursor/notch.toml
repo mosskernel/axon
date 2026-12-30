@@ -1,6 +1,6 @@
 [project]
 name = "cursor"
-version = "0.0.0"
+version = "0.1.0"
 description = "The cursor and the cursor service"
 tag = "cursor@{version}"
 inputs = ["**", "!build", "!dist", "../../cmake", "../../kernel/include", "../../tests/test.h"]
