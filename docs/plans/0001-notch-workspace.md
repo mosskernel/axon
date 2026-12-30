@@ -397,7 +397,7 @@ quitting in normal mode". Without tests, the description of `build` is "Debug bu
   a plugin folder: the archives hold what the spec lists, and `sha256sum -c` passes. `install-notch.sh` with
   a scratch `NOTCH_INSTALL_DIR` and `PATH`: without notch and with the real 0.3.0 it installs, and with 0.4.0 and a
   fake 0.10.0 it changes nothing.
-- [ ] Done
+- [x] Done
 
 ### E. Workflows
 
