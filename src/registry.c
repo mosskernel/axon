@@ -1,9 +1,11 @@
 #include "registry.h"
-#include "config.h"
-#include "diag.h"
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include "config.h"
+#include "diag.h"
 
 /* One layer of a service chain: the base or a wrapper. */
 struct layer {

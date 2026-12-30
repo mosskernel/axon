@@ -1,9 +1,11 @@
 #define _GNU_SOURCE
-#include "pty_run.h"
 #include "test.h"
+
 #include <stdlib.h>
 #include <sys/wait.h>
 #include <unistd.h>
+
+#include "pty_run.h"
 
 #define TIMEOUT_MS 5000
 

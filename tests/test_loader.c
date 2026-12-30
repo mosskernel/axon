@@ -1,9 +1,10 @@
-#include "diag.h"
-#include "loader.h"
 #include "test.h"
 
 #include <stdlib.h>
 #include <unistd.h>
+
+#include "diag.h"
+#include "loader.h"
 
 #define D(...) ((const struct axon_service_decl[]){__VA_ARGS__, {0}})
 #define S(n, M, m) {n, M, m}
@@ -21,7 +22,6 @@ static struct axon_plugin_desc mk(const char *name, int32_t prio) {
 static struct candidate cand(const struct axon_plugin_desc *d) {
     return (struct candidate){.desc = d, .file = NULL, .priority = d->priority, .dl = NULL};
 }
-
 
 TEST(resolve_dep_order) {
     struct axon_plugin_desc a = mk("a", 10), b = mk("b", 0);

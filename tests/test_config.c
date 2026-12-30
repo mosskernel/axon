@@ -1,10 +1,12 @@
-#include "config.h"
-#include "diag.h"
 #include "test.h"
 
+#include "config.h"
+#include "diag.h"
+
 TEST(config_basic) {
-    struct config *c = config_parse("[plugin.statusline]\npriority = 10 ; comment\n"
-                                    "# full comment\n[conflicts]\nrow.-1=tabline\n");
+    struct config *c = config_parse(
+            "[plugin.statusline]\npriority = 10 ; comment\n"
+            "# full comment\n[conflicts]\nrow.-1=tabline\n");
     CHECK(c != NULL);
     CHECK_STR(config_get(c, "plugin.statusline", "priority"), "10");
     CHECK_STR(config_get(c, "conflicts", "row.-1"), "tabline");

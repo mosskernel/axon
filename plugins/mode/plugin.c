@@ -31,9 +31,9 @@ static int svc_set(void *self, const char *name) {
 }
 
 static const struct axon_mode_v1 mode_vt = {
-    .size = sizeof(struct axon_mode_v1),
-    .current = svc_current,
-    .set = svc_set,
+        .size = sizeof(struct axon_mode_v1),
+        .current = svc_current,
+        .set = svc_set,
 };
 
 /* Hand the key to the current mode's handlers. Copy the event name first: a
@@ -79,15 +79,15 @@ static int mode_init(const struct axon_host *h, void **ctx) {
 }
 
 static const struct axon_service_decl provides[] = {
-    {AXON_MODE_SERVICE, AXON_MODE_MAJOR, AXON_MODE_MINOR}, {0}};
+        {AXON_MODE_SERVICE, AXON_MODE_MAJOR, AXON_MODE_MINOR}, {0}};
 
 AXON_PLUGIN = {
-    .size = sizeof(struct axon_plugin_desc),
-    .abi_major = AXON_ABI_MAJOR,
-    .abi_minor = AXON_ABI_MINOR,
-    .name = "mode",
-    .version = "0.1",
-    .priority = 0,
-    .provides = provides,
-    .init = mode_init,
+        .size = sizeof(struct axon_plugin_desc),
+        .abi_major = AXON_ABI_MAJOR,
+        .abi_minor = AXON_ABI_MINOR,
+        .name = "mode",
+        .version = "0.1",
+        .priority = 0,
+        .provides = provides,
+        .init = mode_init,
 };

@@ -15,8 +15,7 @@ struct seen {
 static struct seen *seen_list;
 static size_t seen_n, seen_cap;
 
-void layout_reset_diag(void)
-{
+void layout_reset_diag(void) {
     for (size_t i = 0; i < seen_n; i++)
         free(seen_list[i].owner);
     free(seen_list);
@@ -25,8 +24,7 @@ void layout_reset_diag(void)
 }
 
 /* Returns true when newly recorded. */
-static bool seen_add(const char *owner, int32_t row)
-{
+static bool seen_add(const char *owner, int32_t row) {
     for (size_t i = 0; i < seen_n; i++)
         if (seen_list[i].row == row && strcmp(seen_list[i].owner, owner) == 0)
             return false;
@@ -47,8 +45,7 @@ static bool seen_add(const char *owner, int32_t row)
 
 static const struct rect ZERO = {0, 0, 0, 0};
 
-static bool phys_row(const struct layout_claim *c, uint32_t rows, uint32_t *r)
-{
+static bool phys_row(const struct layout_claim *c, uint32_t rows, uint32_t *r) {
     int64_t p = c->spec.row >= 0 ? (int64_t)c->spec.row : (int64_t)rows + c->spec.row;
     if (p < 0 || p >= (int64_t)rows)
         return false;
@@ -56,8 +53,7 @@ static bool phys_row(const struct layout_claim *c, uint32_t rows, uint32_t *r)
     return true;
 }
 
-static bool beats(const struct layout_claim *a, const struct layout_claim *b)
-{
+static bool beats(const struct layout_claim *a, const struct layout_claim *b) {
     if (a->priority != b->priority)
         return a->priority > b->priority;
     return a->seq < b->seq;
@@ -65,8 +61,7 @@ static bool beats(const struct layout_claim *a, const struct layout_claim *b)
 
 /* Winner of the contenders for physical row r. */
 static size_t row_winner(uint32_t rows, const struct layout_claim *claims, size_t n,
-                         const struct config *cfg, uint32_t r)
-{
+                         const struct config *cfg, uint32_t r) {
     size_t best = n;
     for (size_t i = 0; i < n; i++) {
         uint32_t p;
@@ -103,8 +98,7 @@ static size_t row_winner(uint32_t rows, const struct layout_claim *claims, size_
 
 static const struct layout_claim *sort_claims;
 
-static int cmp_idx(const void *pa, const void *pb)
-{
+static int cmp_idx(const void *pa, const void *pb) {
     const struct layout_claim *a = &sort_claims[*(const size_t *)pa];
     const struct layout_claim *b = &sort_claims[*(const size_t *)pb];
     if (a->priority != b->priority)
@@ -114,8 +108,7 @@ static int cmp_idx(const void *pa, const void *pb)
     return 0;
 }
 
-static void trim(struct rect *R, const bool *abs)
-{
+static void trim(struct rect *R, const bool *abs) {
     while (R->rows > 0 && abs[R->row]) {
         R->row++;
         R->rows--;
@@ -125,8 +118,7 @@ static void trim(struct rect *R, const bool *abs)
 }
 
 void layout_compute(uint32_t rows, uint32_t cols, const struct layout_claim *claims, size_t n,
-                    const struct config *cfg, struct layout_out *out, struct rect *main_area)
-{
+                    const struct config *cfg, struct layout_out *out, struct rect *main_area) {
     for (size_t i = 0; i < n; i++)
         out[i] = (struct layout_out){ZERO, false};
     *main_area = ZERO;
@@ -172,38 +164,38 @@ void layout_compute(uint32_t rows, uint32_t cols, const struct layout_claim *cla
         if (R.rows == 0 || R.cols == 0 || c->spec.thickness == 0)
             continue;
         switch (c->spec.edge) {
-        case AXON_EDGE_TOP:
-        case AXON_EDGE_BOTTOM: {
-            bool top = c->spec.edge == AXON_EDGE_TOP;
-            uint32_t avail = 0;
-            while (avail < R.rows && !abs[top ? R.row + avail : R.row + R.rows - 1 - avail])
-                avail++;
-            uint32_t take = c->spec.thickness < avail ? c->spec.thickness : avail;
-            if (take == 0)
+            case AXON_EDGE_TOP:
+            case AXON_EDGE_BOTTOM: {
+                bool top = c->spec.edge == AXON_EDGE_TOP;
+                uint32_t avail = 0;
+                while (avail < R.rows && !abs[top ? R.row + avail : R.row + R.rows - 1 - avail])
+                    avail++;
+                uint32_t take = c->spec.thickness < avail ? c->spec.thickness : avail;
+                if (take == 0)
+                    break;
+                if (top) {
+                    *o = (struct rect){R.row, R.col, take, R.cols};
+                    R.row += take;
+                } else {
+                    *o = (struct rect){R.row + R.rows - take, R.col, take, R.cols};
+                }
+                R.rows -= take;
                 break;
-            if (top) {
-                *o = (struct rect){R.row, R.col, take, R.cols};
-                R.row += take;
-            } else {
-                *o = (struct rect){R.row + R.rows - take, R.col, take, R.cols};
             }
-            R.rows -= take;
-            break;
-        }
-        case AXON_EDGE_LEFT:
-        case AXON_EDGE_RIGHT: {
-            uint32_t take = c->spec.thickness < R.cols ? c->spec.thickness : R.cols;
-            if (c->spec.edge == AXON_EDGE_LEFT) {
-                *o = (struct rect){R.row, R.col, R.rows, take};
-                R.col += take;
-            } else {
-                *o = (struct rect){R.row, R.col + R.cols - take, R.rows, take};
+            case AXON_EDGE_LEFT:
+            case AXON_EDGE_RIGHT: {
+                uint32_t take = c->spec.thickness < R.cols ? c->spec.thickness : R.cols;
+                if (c->spec.edge == AXON_EDGE_LEFT) {
+                    *o = (struct rect){R.row, R.col, R.rows, take};
+                    R.col += take;
+                } else {
+                    *o = (struct rect){R.row, R.col + R.cols - take, R.rows, take};
+                }
+                R.cols -= take;
+                break;
             }
-            R.cols -= take;
-            break;
-        }
-        default:
-            break;
+            default:
+                break;
         }
     }
 

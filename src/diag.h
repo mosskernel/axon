@@ -17,7 +17,7 @@ const char *const *diag_all(void);
 
 /* Log line: "YYYY-MM-DDTHH:MM:SS LEVEL [source] message\n". */
 void axlog(int level, const char *source, const char *fmt, ...)
-    __attribute__((format(printf, 3, 4)));
+        __attribute__((format(printf, 3, 4)));
 void axlogv(int level, const char *source, const char *fmt, va_list ap);
 
 /* Malloc'd one-line banner / multi-line summary; NULL when there are no diagnostics. */

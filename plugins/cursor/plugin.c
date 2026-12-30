@@ -47,11 +47,11 @@ static void svc_set_past_end(void *self, bool allow) {
 }
 
 static const struct axon_cursor_v1 cursor_vt = {
-    .size = sizeof(struct axon_cursor_v1),
-    .get = svc_get,
-    .set = svc_set,
-    .move = svc_move,
-    .set_past_end = svc_set_past_end,
+        .size = sizeof(struct axon_cursor_v1),
+        .get = svc_get,
+        .set = svc_set,
+        .move = svc_move,
+        .set_past_end = svc_set_past_end,
 };
 
 static int cmd_move(const struct axon_host *h, void *ud, int64_t dl, int64_t dc) {
@@ -60,10 +60,22 @@ static int cmd_move(const struct axon_host *h, void *ud, int64_t dl, int64_t dc)
     svc_move(NULL, dl, dc);
     return AXON_OK;
 }
-static int cmd_up(const struct axon_host *h, const char *a, void *ud) { (void)a; return cmd_move(h, ud, -1, 0); }
-static int cmd_down(const struct axon_host *h, const char *a, void *ud) { (void)a; return cmd_move(h, ud, 1, 0); }
-static int cmd_left(const struct axon_host *h, const char *a, void *ud) { (void)a; return cmd_move(h, ud, 0, -1); }
-static int cmd_right(const struct axon_host *h, const char *a, void *ud) { (void)a; return cmd_move(h, ud, 0, 1); }
+static int cmd_up(const struct axon_host *h, const char *a, void *ud) {
+    (void)a;
+    return cmd_move(h, ud, -1, 0);
+}
+static int cmd_down(const struct axon_host *h, const char *a, void *ud) {
+    (void)a;
+    return cmd_move(h, ud, 1, 0);
+}
+static int cmd_left(const struct axon_host *h, const char *a, void *ud) {
+    (void)a;
+    return cmd_move(h, ud, 0, -1);
+}
+static int cmd_right(const struct axon_host *h, const char *a, void *ud) {
+    (void)a;
+    return cmd_move(h, ud, 0, 1);
+}
 
 static int on_reapply(const struct axon_host *h, const char *event, const void *payload, void *ud) {
     (void)event;
@@ -106,20 +118,20 @@ static int cursor_init(const struct axon_host *h, void **ctx) {
 }
 
 static const struct axon_service_decl deps[] = {
-    {AXON_BUFFER_SERVICE, AXON_BUFFER_MAJOR, AXON_BUFFER_MINOR},
-    {AXON_VIEW_SERVICE, AXON_VIEW_MAJOR, AXON_VIEW_MINOR},
-    {0}};
+        {AXON_BUFFER_SERVICE, AXON_BUFFER_MAJOR, AXON_BUFFER_MINOR},
+        {AXON_VIEW_SERVICE, AXON_VIEW_MAJOR, AXON_VIEW_MINOR},
+        {0}};
 static const struct axon_service_decl provides[] = {
-    {AXON_CURSOR_SERVICE, AXON_CURSOR_MAJOR, AXON_CURSOR_MINOR}, {0}};
+        {AXON_CURSOR_SERVICE, AXON_CURSOR_MAJOR, AXON_CURSOR_MINOR}, {0}};
 
 AXON_PLUGIN = {
-    .size = sizeof(struct axon_plugin_desc),
-    .abi_major = AXON_ABI_MAJOR,
-    .abi_minor = AXON_ABI_MINOR,
-    .name = "cursor",
-    .version = "0.1",
-    .priority = 0,
-    .deps = deps,
-    .provides = provides,
-    .init = cursor_init,
+        .size = sizeof(struct axon_plugin_desc),
+        .abi_major = AXON_ABI_MAJOR,
+        .abi_minor = AXON_ABI_MINOR,
+        .name = "cursor",
+        .version = "0.1",
+        .priority = 0,
+        .deps = deps,
+        .provides = provides,
+        .init = cursor_init,
 };

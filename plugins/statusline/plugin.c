@@ -27,10 +27,10 @@ static void draw(const struct axon_host *h, axon_region region, void *ud) {
     if (!S.mode)
         S.mode = h->get(h, AXON_MODE_SERVICE, AXON_MODE_MAJOR, AXON_MODE_MINOR);
     const char *mode =
-        S.mode ? ((const struct axon_mode_v1 *)S.mode->vtable)->current(S.mode->self) : NULL;
+            S.mode ? ((const struct axon_mode_v1 *)S.mode->vtable)->current(S.mode->self) : NULL;
     char text[512];
     size_t n =
-        statusline_format(text, sizeof text, mode, BUF->path(S.buffer->self, id), p.line, col);
+            statusline_format(text, sizeof text, mode, BUF->path(S.buffer->self, id), p.line, col);
     h->draw_text(h, region, 0, 0, text, n, st);
 }
 
@@ -49,10 +49,10 @@ static int statusline_init(const struct axon_host *h, void **ctx) {
     if (!S.buffer || !S.cursor)
         return AXON_ERR;
     struct axon_region_spec spec = {
-        .size = sizeof(struct axon_region_spec),
-        .kind = AXON_REGION_EDGE,
-        .edge = AXON_EDGE_BOTTOM,
-        .thickness = 1,
+            .size = sizeof(struct axon_region_spec),
+            .kind = AXON_REGION_EDGE,
+            .edge = AXON_EDGE_BOTTOM,
+            .thickness = 1,
     };
     if (h->claim_region(h, &spec, draw, NULL) < 0)
         return AXON_ERR;
@@ -64,17 +64,17 @@ static int statusline_init(const struct axon_host *h, void **ctx) {
 }
 
 static const struct axon_service_decl deps[] = {
-    {AXON_CURSOR_SERVICE, AXON_CURSOR_MAJOR, AXON_CURSOR_MINOR},
-    {AXON_BUFFER_SERVICE, AXON_BUFFER_MAJOR, AXON_BUFFER_MINOR},
-    {0}};
+        {AXON_CURSOR_SERVICE, AXON_CURSOR_MAJOR, AXON_CURSOR_MINOR},
+        {AXON_BUFFER_SERVICE, AXON_BUFFER_MAJOR, AXON_BUFFER_MINOR},
+        {0}};
 
 AXON_PLUGIN = {
-    .size = sizeof(struct axon_plugin_desc),
-    .abi_major = AXON_ABI_MAJOR,
-    .abi_minor = AXON_ABI_MINOR,
-    .name = "statusline",
-    .version = "0.1",
-    .priority = 0,
-    .deps = deps,
-    .init = statusline_init,
+        .size = sizeof(struct axon_plugin_desc),
+        .abi_major = AXON_ABI_MAJOR,
+        .abi_minor = AXON_ABI_MINOR,
+        .name = "statusline",
+        .version = "0.1",
+        .priority = 0,
+        .deps = deps,
+        .init = statusline_init,
 };

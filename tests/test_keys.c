@@ -4,13 +4,11 @@
 
 #include "keys.h"
 
-static size_t feed_str(struct keydec *d, const char *s, struct axon_key_event *out, size_t cap)
-{
+static size_t feed_str(struct keydec *d, const char *s, struct axon_key_event *out, size_t cap) {
     return keydec_feed(d, (const unsigned char *)s, strlen(s), out, cap);
 }
 
-TEST(keys_ascii)
-{
+TEST(keys_ascii) {
     struct keydec d = {0};
     struct axon_key_event e[8];
     CHECK_INT(feed_str(&d, "hj", e, 8), 2);
@@ -22,8 +20,7 @@ TEST(keys_ascii)
     keydec_free(&d);
 }
 
-TEST(keys_utf8)
-{
+TEST(keys_utf8) {
     struct keydec d = {0};
     struct axon_key_event e[8];
     CHECK_INT(feed_str(&d, "\xc3\xa9", e, 8), 1);
@@ -32,8 +29,7 @@ TEST(keys_utf8)
     keydec_free(&d);
 }
 
-TEST(keys_ctrl_c)
-{
+TEST(keys_ctrl_c) {
     struct keydec d = {0};
     struct axon_key_event e[8];
     CHECK_INT(feed_str(&d, "\x03", e, 8), 1);
@@ -54,8 +50,7 @@ TEST(keys_ctrl_c)
     keydec_free(&d);
 }
 
-TEST(keys_arrows)
-{
+TEST(keys_arrows) {
     struct keydec d = {0};
     struct axon_key_event e[8];
     CHECK_INT(feed_str(&d, "\x1b[A\x1b[B\x1b[C\x1b[D", e, 8), 4);
@@ -81,8 +76,7 @@ TEST(keys_arrows)
     keydec_free(&d);
 }
 
-TEST(keys_ctrl_right)
-{
+TEST(keys_ctrl_right) {
     struct keydec d = {0};
     struct axon_key_event e[8];
     CHECK_INT(feed_str(&d, "\x1b[1;5C", e, 8), 1);
@@ -94,8 +88,7 @@ TEST(keys_ctrl_right)
     keydec_free(&d);
 }
 
-TEST(keys_alt_x)
-{
+TEST(keys_alt_x) {
     struct keydec d = {0};
     struct axon_key_event e[8];
     CHECK_INT(feed_str(&d, "\x1bx", e, 8), 1);
@@ -105,8 +98,7 @@ TEST(keys_alt_x)
     keydec_free(&d);
 }
 
-TEST(keys_lone_esc)
-{
+TEST(keys_lone_esc) {
     struct keydec d = {0};
     struct axon_key_event e[8];
     CHECK_INT(feed_str(&d, "\x1b", e, 8), 0);
@@ -118,8 +110,7 @@ TEST(keys_lone_esc)
     keydec_free(&d);
 }
 
-TEST(keys_flush_partial)
-{
+TEST(keys_flush_partial) {
     struct keydec d = {0};
     struct axon_key_event e[8];
     CHECK_INT(feed_str(&d, "\x1b[", e, 8), 0);
@@ -136,8 +127,7 @@ TEST(keys_flush_partial)
     keydec_free(&d);
 }
 
-TEST(keys_split_csi)
-{
+TEST(keys_split_csi) {
     struct keydec d = {0};
     struct axon_key_event e[8];
     const unsigned char seq[] = {0x1b, '[', '5', '~'};
@@ -152,8 +142,7 @@ TEST(keys_split_csi)
     keydec_free(&d);
 }
 
-TEST(keys_split_utf8)
-{
+TEST(keys_split_utf8) {
     struct keydec d = {0};
     struct axon_key_event e[8];
     const unsigned char seq[] = {0xE2, 0x82, 0xAC};
@@ -166,8 +155,7 @@ TEST(keys_split_utf8)
     keydec_free(&d);
 }
 
-TEST(keys_unknown_csi_dropped)
-{
+TEST(keys_unknown_csi_dropped) {
     struct keydec d = {0};
     struct axon_key_event e[8];
     CHECK_INT(feed_str(&d, "\x1b[99zq", e, 8), 1);
@@ -177,8 +165,7 @@ TEST(keys_unknown_csi_dropped)
     keydec_free(&d);
 }
 
-TEST(keys_invalid_utf8)
-{
+TEST(keys_invalid_utf8) {
     struct keydec d = {0};
     struct axon_key_event e[8];
     CHECK_INT(feed_str(&d, "\xff", e, 8), 1);
@@ -193,8 +180,7 @@ TEST(keys_invalid_utf8)
     keydec_free(&d);
 }
 
-TEST(keys_paste_burst)
-{
+TEST(keys_paste_burst) {
     struct keydec d = {0};
     struct axon_key_event e[64];
     unsigned char big[1000];
@@ -215,8 +201,7 @@ TEST(keys_paste_burst)
     keydec_free(&d);
 }
 
-TEST(keys_esc_esc)
-{
+TEST(keys_esc_esc) {
     struct keydec d = {0};
     struct axon_key_event e[8];
     CHECK_INT(feed_str(&d, "\x1b\x1b", e, 8), 1);
@@ -226,8 +211,7 @@ TEST(keys_esc_esc)
     keydec_free(&d);
 }
 
-TEST(keys_alt_arrow)
-{
+TEST(keys_alt_arrow) {
     struct keydec d = {0};
     struct axon_key_event e[8];
     /* ESC ESC resolves at once; the rest is then plain input. */
@@ -239,8 +223,7 @@ TEST(keys_alt_arrow)
     keydec_free(&d);
 }
 
-TEST(keys_esc_run_no_crash)
-{
+TEST(keys_esc_run_no_crash) {
     struct keydec d = {0};
     struct axon_key_event e[64];
     size_t len = 1000000;
@@ -263,8 +246,7 @@ TEST(keys_esc_run_no_crash)
     keydec_free(&d);
 }
 
-int main(void)
-{
+int main(void) {
     RUN(keys_ascii);
     RUN(keys_utf8);
     RUN(keys_ctrl_c);

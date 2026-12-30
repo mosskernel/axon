@@ -1,11 +1,12 @@
+#include "test.h"
+
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
-#include <stdbool.h>
 
 #include "axon/axon.h"
 #include "axon/buffer.h"
 #include "axon/view.h"
-#include "test.h"
 
 TEST(abi_version) {
     CHECK_INT(AXON_ABI_MAJOR, 0);

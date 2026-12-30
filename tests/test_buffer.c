@@ -1,11 +1,13 @@
 #define _DEFAULT_SOURCE
-#include "buffer.h"
-#include "diag.h"
 #include "test.h"
+
 #include <stdlib.h>
 #include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
+
+#include "buffer.h"
+#include "diag.h"
 
 static char dir[] = "/tmp/axon_buffer_XXXXXX";
 static char path[256];
@@ -24,10 +26,10 @@ static struct buffer *open_data(const char *data, size_t len) {
     return buffer_open(path);
 }
 
-#define LINE_IS(b, n, s)                                                       \
-    do {                                                                       \
-        struct axon_line l_ = buffer_vtable()->line((b), 1, (n));              \
-        CHECK_MEM(l_.utf8, l_.len, s, strlen(s));                              \
+#define LINE_IS(b, n, s)                                          \
+    do {                                                          \
+        struct axon_line l_ = buffer_vtable()->line((b), 1, (n)); \
+        CHECK_MEM(l_.utf8, l_.len, s, strlen(s));                 \
     } while (0)
 #define COUNT(b) buffer_vtable()->line_count((b), 1)
 
@@ -148,7 +150,9 @@ static void record(const struct axon_buffer_change *c, void *ud) {
     changes++;
 }
 
-static bool pos_eq(axon_pos a, axon_pos b) { return a.line == b.line && a.col == b.col; }
+static bool pos_eq(axon_pos a, axon_pos b) {
+    return a.line == b.line && a.col == b.col;
+}
 
 /* The whole file as saved. */
 static size_t slurp(const char *p, char *out, size_t cap) {

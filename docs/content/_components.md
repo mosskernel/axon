@@ -10,7 +10,7 @@ A badge inline: {{<badge text="ABI v0.1" />}} and another {{<badge text="stable"
 ## Callouts
 
 {% <callout kind="note" title="Note"> %}
-A note uses the `secondary` accent. It can hold **Markdown**, a [link](https://github.com/twanman1412/axon) and code.
+A note uses the `secondary` accent. It can hold **Markdown**, a [link](https://github.com/mosskernel/axon) and code.
 {% </callout> %}
 
 {% <callout kind="abi" title="ABI"> %}
@@ -52,7 +52,7 @@ int main() { return 0; }
 
 {% <cards> %}
 {% <card title="Components" href="@/_components.md"> %}This page, as a link card.{% </card> %}
-{% <card title="GitHub" href="https://github.com/twanman1412/axon"> %}The repository.{% </card> %}
+{% <card title="GitHub" href="https://github.com/mosskernel/axon"> %}The repository.{% </card> %}
 {% </cards> %}
 
 ## Example

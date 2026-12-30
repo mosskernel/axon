@@ -1,6 +1,6 @@
 #define _POSIX_C_SOURCE 200809L
 #include "diag.h"
-#include <axon/axon.h>
+
 #include <errno.h>
 #include <limits.h>
 #include <stdio.h>
@@ -8,6 +8,8 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <time.h>
+
+#include <axon/axon.h>
 
 static FILE *log_file;
 static char **msgs;
@@ -98,9 +100,15 @@ void diag_add(const char *fmt, ...) {
     axlog(AXON_LOG_WARN, "diag", "%s", m);
 }
 
-size_t diag_count(void) { return nmsgs; }
-const char *diag_get(size_t i) { return i < nmsgs ? msgs[i] : NULL; }
-const char *const *diag_all(void) { return (const char *const *)msgs; }
+size_t diag_count(void) {
+    return nmsgs;
+}
+const char *diag_get(size_t i) {
+    return i < nmsgs ? msgs[i] : NULL;
+}
+const char *const *diag_all(void) {
+    return (const char *const *)msgs;
+}
 
 char *diag_banner(const char *log_path) {
     if (nmsgs == 0)

@@ -1,5 +1,6 @@
 #define _GNU_SOURCE
 #include "tty.h"
+
 #include <errno.h>
 #include <fcntl.h>
 #include <signal.h>
@@ -104,7 +105,7 @@ void tty_install_handlers(void) {
     struct sigaction sa = {0};
     sigemptyset(&sa.sa_mask);
     sa.sa_handler = fatal_handler;
-    sa.sa_flags = onstack | SA_RESETHAND;
+    sa.sa_flags = onstack | (int)SA_RESETHAND;
     const int fatal[] = {SIGSEGV, SIGABRT, SIGBUS, SIGFPE, SIGILL, SIGTRAP,
                          SIGSYS, SIGTERM, SIGHUP, SIGINT, SIGQUIT};
     for (size_t i = 0; i < sizeof fatal / sizeof fatal[0]; i++)

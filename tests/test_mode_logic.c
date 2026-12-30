@@ -1,11 +1,12 @@
-#include "mode/mode_logic.h"
 #include "test.h"
+
+#include "mode/mode_logic.h"
 
 TEST(mode_name_validity) {
     CHECK(mode_name_valid("normal"));
     CHECK(mode_name_valid("visual-line"));
     CHECK(mode_name_valid("op_pending2"));
-    CHECK(mode_name_valid("abcdefghijklmnopqrstuvwxyz01234")); /* 31 bytes */
+    CHECK(mode_name_valid("abcdefghijklmnopqrstuvwxyz01234"));   /* 31 bytes */
     CHECK(!mode_name_valid("abcdefghijklmnopqrstuvwxyz012345")); /* 32 bytes */
     CHECK(!mode_name_valid(""));
     CHECK(!mode_name_valid(NULL));

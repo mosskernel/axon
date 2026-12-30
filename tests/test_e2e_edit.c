@@ -1,9 +1,11 @@
 #define _GNU_SOURCE
-#include "pty_run.h"
 #include "test.h"
+
 #include <stdlib.h>
 #include <sys/wait.h>
 #include <unistd.h>
+
+#include "pty_run.h"
 
 #define TIMEOUT_MS 5000
 #define ESC_GAP 100 /* past the decoder's Esc timeout, so Esc is not Alt-<key> */
@@ -46,7 +48,9 @@ static const char *edit(const char *keys, size_t len) {
     const char *argv[] = {AXON_BIN, "--plugin-dir", plugins, path, NULL};
     struct pty_step steps[] = {{.wait_for = PTY_READY, .input = "i", .len = 1},
                                {.delay_ms = ESC_GAP, .input = keys, .len = len},
-                               STEP("\x1b"), STEP("\x13"), STEP("q")};
+                               STEP("\x1b"),
+                               STEP("\x13"),
+                               STEP("q")};
     struct pty_result r = pty_run(argv, 24, 80, steps, 5, TIMEOUT_MS);
     CHECK(exited_ok(&r));
     const char *c = pty_last_cursor(&r);
@@ -58,7 +62,9 @@ static const char *edit(const char *keys, size_t len) {
 TEST(e2e_edit_type_and_save) {
     put("abc\ndef\n");
     const char *c = edit("X\xc3\xa9", 3);
-    CHECK(file_is("X\xc3\xa9" "abc\ndef\n"));
+    CHECK(file_is(
+            "X\xc3\xa9"
+            "abc\ndef\n"));
     CHECK_STR(c, "1;2"); /* Esc steps back onto the last typed character */
 }
 
@@ -97,7 +103,9 @@ TEST(e2e_edit_append_past_end) {
 TEST(e2e_edit_save_unnamed) {
     const char *argv[] = {AXON_BIN, "--plugin-dir", plugins, NULL};
     struct pty_step steps[] = {{.wait_for = PTY_READY, .input = "ix", .len = 2},
-                               STEP("\x1b"), STEP("\x13"), STEP("q")};
+                               STEP("\x1b"),
+                               STEP("\x13"),
+                               STEP("q")};
     struct pty_result r = pty_run(argv, 24, 80, steps, 4, TIMEOUT_MS);
     CHECK(exited_ok(&r));
     pty_result_free(&r);

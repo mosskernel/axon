@@ -1,11 +1,10 @@
 #define _XOPEN_SOURCE 700 /* wcwidth */
-#include "kernel.h"
-
-#include "axon/buffer.h"
-
 #include <stdlib.h>
 #include <string.h>
 #include <wchar.h>
+
+#include "axon/buffer.h"
+#include "kernel.h"
 
 #define TAB_WIDTH 8
 
@@ -210,13 +209,13 @@ static void vt_draw(void *self, const struct axon_host *h, axon_region main) {
 
 const struct axon_view_v1 *view_vtable(void) {
     static const struct axon_view_v1 vt = {
-        .size = sizeof(struct axon_view_v1),
-        .top_line = vt_top_line,
-        .set_top_line = vt_set_top_line,
-        .height = vt_height,
-        .width = vt_width,
-        .set_cursor = vt_set_cursor,
-        .draw = vt_draw,
+            .size = sizeof(struct axon_view_v1),
+            .top_line = vt_top_line,
+            .set_top_line = vt_set_top_line,
+            .height = vt_height,
+            .width = vt_width,
+            .set_cursor = vt_set_cursor,
+            .draw = vt_draw,
     };
     return &vt;
 }

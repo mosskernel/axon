@@ -27,5 +27,5 @@ dark_theme = "axon-dark"
 extra_themes = ["highlight/axon-light.json", "highlight/axon-dark.json"]
 
 [extra]
-repo = "https://github.com/twanman1412/axon"
+repo = "https://github.com/mosskernel/axon"
 branch = "master"

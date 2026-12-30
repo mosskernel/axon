@@ -1,6 +1,6 @@
-#include "axon/view.h"
-
 #include <string.h>
+
+#include "axon/view.h"
 
 /* Wraps view: forwards everything to `next`, and after the inner draw writes
  * its config value `marker` on MAIN through the host draw() was given. */
@@ -39,13 +39,13 @@ static void w_draw(void *self, const struct axon_host *h, axon_region main) {
 }
 
 static const struct axon_view_v1 wrap_vt = {
-    .size = sizeof(struct axon_view_v1),
-    .top_line = w_top_line,
-    .set_top_line = w_set_top_line,
-    .height = w_height,
-    .width = w_width,
-    .set_cursor = w_set_cursor,
-    .draw = w_draw,
+        .size = sizeof(struct axon_view_v1),
+        .top_line = w_top_line,
+        .set_top_line = w_set_top_line,
+        .height = w_height,
+        .width = w_width,
+        .set_cursor = w_set_cursor,
+        .draw = w_draw,
 };
 
 static int wrap_init(const struct axon_host *host, void **ctx) {
@@ -57,11 +57,11 @@ static int wrap_init(const struct axon_host *host, void **ctx) {
 static const struct axon_service_decl wraps[] = {{AXON_VIEW_SERVICE, AXON_VIEW_MAJOR, 0}, {0}};
 
 AXON_PLUGIN = {
-    .size = sizeof(struct axon_plugin_desc),
-    .abi_major = AXON_ABI_MAJOR,
-    .abi_minor = AXON_ABI_MINOR,
-    .name = "fx_view_wrap",
-    .version = "0.1",
-    .wraps = wraps,
-    .init = wrap_init,
+        .size = sizeof(struct axon_plugin_desc),
+        .abi_major = AXON_ABI_MAJOR,
+        .abi_minor = AXON_ABI_MINOR,
+        .name = "fx_view_wrap",
+        .version = "0.1",
+        .wraps = wraps,
+        .init = wrap_init,
 };

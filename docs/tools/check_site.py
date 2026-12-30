@@ -240,7 +240,7 @@ def tokens(pub):
 
 # ---------------------------------------------------------------- components
 
-REPO_BLOB = "https://github.com/twanman1412/axon/blob/master/examples/"
+REPO_BLOB = "https://github.com/mosskernel/axon/blob/master/examples/"
 
 
 def page_html(pub, rel):
@@ -797,7 +797,7 @@ def readme_links(readme):
     t = readme.read_text()
     out = []
     for needle in ("https://axon.twankuipers.nl", "ROADMAP.md",
-                   "cmake-single-platform.yml", "docs.yml", "903F00", "006A63",
+                   "ci.yml", "docs.yml", "903F00", "006A63",
                    "prefers-color-scheme: dark", "docs/static/img/logo-dark.svg",
                    "docs/static/img/logo.svg", "<picture>", "--plugin-dir DIR",
                    "CMake 3.23"):

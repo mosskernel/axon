@@ -1,12 +1,13 @@
 #define _GNU_SOURCE
-#include "kernel.h"
-#include "loop.h"
-#include "registry.h"
 #include "test.h"
 
 #include <poll.h>
 #include <stdlib.h>
 #include <unistd.h>
+
+#include "kernel.h"
+#include "loop.h"
+#include "registry.h"
 
 struct fixture {
     struct kernel k;
