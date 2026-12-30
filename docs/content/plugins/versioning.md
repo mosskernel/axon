@@ -1,6 +1,6 @@
 +++
 title = "Versioning"
-description = "The ABI version, size-first structs, and how services evolve within a major version."
+description = "The ABI version, plugin versions, size-first structs, and how services evolve within a major version."
 weight = 90
 +++
 
@@ -25,6 +25,29 @@ Otherwise the plugin is skipped with
 `FILE skipped: built for ABI A.B, axon has C.D`. A plugin built against an
 older minor keeps loading in a newer kernel of the same major; a plugin built
 against a newer minor needs a kernel at least that new.
+
+## The plugin's version
+
+A plugin has a version of its own, next to the ABI version and the versions of
+its services:
+
+| Version | Example | Says | Checked by the kernel |
+| --- | --- | --- | --- |
+| ABI | `0.1` | which C ABI the plugin was built against | yes, when it loads the plugin |
+| service | `cursor` 1.1 | which functions a service has | yes, for `deps` and `get` |
+| plugin | `0.1.0` | which release of the plugin this is | no |
+
+The plugin's version is the `.version` string in its descriptor. It is free
+text, and the kernel does not read it. A plugin never loads or fails to load
+because of it, and no plugin can ask for a version of another plugin. What a
+plugin needs from another is a service, so it asks for a version of that.
+
+axon and each bundled plugin have their own version, changelog and
+[releases](@/getting-started.md#install-a-release). They rise separately:
+`cursor` 0.3.0 can belong with axon 0.2.0. A new version of one changes no
+other, and does not say that the ABI or a service changed. To see whether a
+plugin fits your axon, compare ABI versions; a
+[diagnostic](@/using/diagnostics.md) names both when they do not match.
 
 ## Size-first structs
 

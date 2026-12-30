@@ -34,7 +34,8 @@ The kernel registers `buffer` and `view` itself, before any plugin starts, so
 plugins can replace or wrap them like any other service.
 
 `cursor.h` lives in `plugins/cursor/`. The bundled plugins build with
-`-I plugins` and include `"cursor/cursor.h"`; out of tree, copy the header.
+`-I plugins` and include `"cursor/cursor.h"`; out of tree, copy the header
+or take it from `include/` in the plugin's archive.
 
 ## Use a service
 

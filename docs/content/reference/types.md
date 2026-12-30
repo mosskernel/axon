@@ -4,7 +4,7 @@ description = "Every type, constant and macro in axon.h outside the host table."
 weight = 20
 +++
 
-All of these are in `include/axon/axon.h`. The key types are on
+All of these are in `kernel/include/axon/axon.h`. The key types are on
 [keys](@/reference/keys.md), the event payloads on
 [events](@/reference/events.md).
 

@@ -7,7 +7,7 @@ weight = 60
 {{<badge text="view 1.0" />}}
 
 `view` owns the main area of the screen and draws the buffer into it. The
-kernel provides it before any plugin starts, from `include/axon/view.h`.
+kernel provides it before any plugin starts, from `kernel/include/axon/view.h`.
 Plugins may replace or wrap it. A plugin that registers `view` (with
 `provide`, `replace` or `wrap`) may draw into `AXON_REGION_MAIN`; no other
 plugin can.
