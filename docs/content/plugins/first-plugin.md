@@ -29,8 +29,9 @@ covers each field.
 
 ## Build it out of tree
 
-A plugin needs only the headers. Copy `include/` from the repository next to
-`hello.c` and run:
+A plugin needs only the headers. They are `kernel/include/` in the repository
+and `include/` in axon's [archive](@/getting-started.md#install-a-release).
+Copy that folder next to `hello.c`, as `include/`, and run:
 
 ```sh
 cc -std=c23 -shared -fPIC -fvisibility=hidden -I include hello.c -o hello.so
@@ -46,27 +47,34 @@ $ nm -D --defined-only hello.so
 0000000000003de0 D axon_plugin
 ```
 
-axon and its examples are built as C23. Add `-Wall -Wextra -Werror` to build
-with the warnings the repository uses; `hello.c` builds clean with them.
+axon and its examples are built as C23. Add `-Wall -Wextra -Werror` to
+turn on the usual warnings; `hello.c` builds clean with them.
+
+With CMake, put this `CMakeLists.txt` next to `hello.c` and `include/`:
+
+```cmake
+cmake_minimum_required(VERSION 3.23)
+project(hello C)
+
+set(CMAKE_C_STANDARD 23)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+
+add_library(hello MODULE hello.c)
+set_target_properties(hello PROPERTIES PREFIX "" C_VISIBILITY_PRESET hidden)
+target_include_directories(hello PRIVATE include)
+target_compile_options(hello PRIVATE -Wall -Wextra -Werror)
+```
+
+`cmake -B build && cmake --build build` then makes `build/hello.so`.
+`PREFIX ""` drops the `lib` prefix, so the file is `hello.so` and not
+`libhello.so`.
 
 ## Build it in the repository
 
 `cmake --build build` builds the example into `build/examples/hello.so`
 (axon needs CMake 3.23 or newer, a C23 compiler and a C++20 compiler; see
-[getting started](@/getting-started.md)). The target is an ordinary CMake
-module library:
-
-```cmake
-add_library(hello MODULE examples/hello/hello.c)
-set_target_properties(hello PROPERTIES PREFIX "" LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/examples
-                      C_VISIBILITY_PRESET hidden)
-target_include_directories(hello PRIVATE ${CMAKE_SOURCE_DIR}/include)
-target_compile_options(hello PRIVATE -Wall -Wextra -Werror)
-```
-
-`PREFIX ""` drops the `lib` prefix, so the file is `hello.so` and not
-`libhello.so`. The examples build into `build/examples/` rather than
-`build/plugins/`, so the tests never load them.
+[getting started](@/getting-started.md)). The examples build into
+`build/examples/` rather than `build/plugins/`, so the tests never load them.
 
 ## Load it
 

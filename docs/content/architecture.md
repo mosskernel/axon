@@ -114,8 +114,8 @@ and the [lifecycle](@/plugins/anatomy.md#lifecycle).
 ## Priority
 
 Every plugin has a priority, a signed 32-bit integer (the bundled plugins use
-`0`). One rule covers every use: higher priority is closer to the user and
-has the final say.
+`0`, except `linenumbers` with `-10`). One rule covers every use: higher
+priority is closer to the user and has the final say.
 
 - A service conflict goes to the higher priority; the loser is skipped.
   Plugins that need the service are skipped only if no provider is left.

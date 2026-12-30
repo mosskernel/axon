@@ -42,11 +42,13 @@ version is checked, so a plugin that is incompatible with this kernel still
 produces a diagnostic even when disabled.
 
 Other keys in a plugin's section belong to that plugin, which reads them
-through the host. The bundled plugins read none.
+through the host. Of the [bundled plugins](@/using/bundled-plugins.md), `mode`
+and `linenumbers` read some.
 
 ### What priority does
 
-Priority is a signed 32-bit integer; the bundled plugins use `0`.
+Priority is a signed 32-bit integer; the bundled plugins use `0`, except
+`linenumbers` with `-10`.
 
 - Initialisation order: a plugin always starts after the plugins it depends
   on. Among plugins that are ready, lower priority starts first, then name

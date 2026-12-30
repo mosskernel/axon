@@ -21,9 +21,9 @@ wrappers on top. Each layer is a vtable and a `self` pointer:
 
 | Service | Version | Struct | Header | Offered by |
 | --- | --- | --- | --- | --- |
-| `buffer` | 1.0 | `struct axon_buffer_v1` | `axon/buffer.h` | the kernel |
+| `buffer` | 1.1 | `struct axon_buffer_v1` | `axon/buffer.h` | the kernel |
 | `view` | 1.0 | `struct axon_view_v1` | `axon/view.h` | the kernel |
-| `cursor` | 1.0 | `struct axon_cursor_v1` | `cursor/cursor.h` | the bundled cursor plugin |
+| `cursor` | 1.1 | `struct axon_cursor_v1` | `cursor/cursor.h` | the bundled cursor plugin |
 
 `buffer` gives read access to the open file, line by line. `view` owns the
 main area of the screen and draws the buffer into it. The member lists are in
@@ -34,7 +34,8 @@ The kernel registers `buffer` and `view` itself, before any plugin starts, so
 plugins can replace or wrap them like any other service.
 
 `cursor.h` lives in `plugins/cursor/`. The bundled plugins build with
-`-I plugins` and include `"cursor/cursor.h"`; out of tree, copy the header.
+`-I plugins` and include `"cursor/cursor.h"`; out of tree, copy the header
+or take it from `include/` in the plugin's archive.
 
 ## Use a service
 

@@ -1,0 +1,29 @@
+[project]
+name = "axon"
+version = "0.2.0"
+description = "A terminal-editor kernel where everything is a plugin"
+tag = "v{version}"
+inputs = ["**", "!build", "!dist", "../cmake", "../examples", "../tests/*"]
+
+[targets.build]
+description = "Debug build of the kernel, its tests and the examples, warnings as errors"
+command = [
+    "cmake -S . -B build/debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DAXON_WARNINGS_AS_ERRORS=ON",
+    "cmake --build build/debug",
+]
+inputs = ["@axon"]
+outputs = ["build/debug"]
+
+[targets.test]
+description = "Run the kernel tests"
+command = "ctest --test-dir build/debug --output-on-failure --parallel 4"
+depends_on = ["build"]
+inputs = ["@axon"]
+
+[targets.package]
+description = "Release build of axon, archived in dist/ with a checksum"
+command = "bash ../scripts/package.sh"
+
+[targets.clean]
+description = "Remove build/ and dist/"
+command = "rm -rf build dist"

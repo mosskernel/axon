@@ -1,0 +1,2 @@
+[workspace]
+members = [".", "kernel", "plugins/*", "tests/e2e"]

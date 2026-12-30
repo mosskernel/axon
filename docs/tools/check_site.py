@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+KERNEL_INCLUDE = ROOT / "kernel" / "include"
 DESIGN = ROOT / "DESIGN.md"
 DOMAIN = "axon.twankuipers.nl"
 ORIGIN = "https://" + DOMAIN
@@ -368,7 +369,7 @@ IDENT_ALLOW = {"axon_plugin"}  # the descriptor symbol the loader dlsym()s
 
 def known_identifiers():
     """Identifiers declared in the public headers, the service headers and the examples."""
-    files = sorted((ROOT / "include" / "axon").glob("*.h"))
+    files = sorted((KERNEL_INCLUDE / "axon").glob("*.h"))
     files += [ROOT / "plugins" / "cursor" / "cursor.h", ROOT / "plugins" / "mode" / "mode.h"]
     files += sorted(p for p in (ROOT / "examples").rglob("*") if p.is_file())
     known = set(IDENT_ALLOW)
@@ -388,12 +389,49 @@ def ids_exist(pub):
             seen.update(IDENT.findall(pre_text(m.group(2))))
         for ident in sorted(seen - known):
             fails.append(f"{page.relative_to(pub)}: unknown identifier {ident} "
-                         "(not in include/axon/*.h, plugins/{cursor,mode}/*.h service headers or examples/)")
+                         "(not in kernel/include/axon/*.h, plugins/{cursor,mode}/*.h service headers or examples/)")
+    return fails
+
+
+REPO_PATH = re.compile(r"(?:cmake|examples|include|kernel|plugins|scripts|src|tests)/[\w./-]*")
+
+
+def repo_paths(pub):
+    """Every repository path that is a whole <code> element exists.
+
+    A folder in include/ is one of an archive; a header is named by its path in the repository."""
+    fails = []
+    for page in html_files(pub):
+        for text in sorted(set(code_texts(page.read_text()))):
+            if not REPO_PATH.fullmatch(text) or re.fullmatch(r"include/([\w-]+/)*", text):
+                continue
+            if not (ROOT / text).exists():
+                fails.append(f"{page.relative_to(pub)}: {text} does not exist in the repository")
+    return fails
+
+
+def bundled_plugins(pub):
+    """Getting started names every bundled plugin, and the bundled plugins page has a table row
+    and a heading for each."""
+    names = sorted(p.parent.name for p in (ROOT / "plugins").glob("*/notch.toml"))
+    fails = [] if names else ["no plugins/*/notch.toml found"]
+    start = page_html(pub, "getting-started/index.html")
+    bundled = page_html(pub, "using/bundled-plugins/index.html")
+    if start is None or bundled is None:
+        return fails + ["getting-started or using/bundled-plugins missing"]
+    named, titles = set(code_texts(start)), set(headings(bundled))
+    for name in names:
+        if name not in named:
+            fails.append(f"getting-started does not name {name}")
+        if not re.search(r"<tr>\s*<td[^>]*>\s*<code>" + re.escape(name) + r"</code>", bundled):
+            fails.append(f"using/bundled-plugins has no table row for {name}")
+        if name not in titles:
+            fails.append(f"using/bundled-plugins has no heading for {name}")
     return fails
 
 
 def cli_exact(pub):
-    """The command-line page states the real usage line and the exit codes of src/kernel.c."""
+    """The command-line page states the real usage line and the exit codes of kernel/src/kernel.c."""
     src = page_html(pub, "using/command-line/index.html")
     if src is None:
         return ["using/command-line/index.html missing"]
@@ -426,7 +464,7 @@ def home(pub):
 
 PLUGIN_PAGES = ["", "first-plugin", "anatomy", "services", "commands-and-events",
                 "regions-and-drawing", "main-loop", "config-and-logging", "cpp", "versioning"]
-# Verified against examples/hello/hello.c with the public headers in ./include.
+# Verified against examples/hello/hello.c with kernel/include/ copied to ./include.
 OOT_BUILD = "cc -std=c23 -shared -fPIC -fvisibility=hidden -I include hello.c -o hello.so"
 
 
@@ -462,10 +500,10 @@ def cpp_page(pub):
 
 # ---------------------------------------------------------------- reference
 
-AXON_H = ROOT / "include" / "axon" / "axon.h"
+AXON_H = KERNEL_INCLUDE / "axon" / "axon.h"
 SERVICE_HEADERS = {  # reference page slug -> (header, struct)
-    "buffer-service": (ROOT / "include" / "axon" / "buffer.h", "axon_buffer_v1"),
-    "view-service": (ROOT / "include" / "axon" / "view.h", "axon_view_v1"),
+    "buffer-service": (KERNEL_INCLUDE / "axon" / "buffer.h", "axon_buffer_v1"),
+    "view-service": (KERNEL_INCLUDE / "axon" / "view.h", "axon_view_v1"),
     "cursor-service": (ROOT / "plugins" / "cursor" / "cursor.h", "axon_cursor_v1"),
 }
 
@@ -626,9 +664,9 @@ def events_complete(pub):
 
 
 def diag_formats():
-    """Format strings of every diag_add call in src/ and plugins/."""
+    """Format strings of every diag_add call in kernel/src/ and plugins/."""
     fmts = set()
-    for path in sorted((ROOT / "src").glob("*.c")) + sorted((ROOT / "plugins").rglob("*.c")):
+    for path in sorted((ROOT / "kernel" / "src").glob("*.c")) + sorted((ROOT / "plugins").rglob("*.c")):
         for m in re.finditer(r'\bdiag_add\(\s*"((?:[^"\\]|\\.)*)"', path.read_text()):
             fmts.add(m.group(1))
     return sorted(fmts)
@@ -773,7 +811,8 @@ def nav_complete(pub):
 
 
 CHECKS = [cname, icons_linked, theme_boot, no_external, fonts_local, responsive,
-          no_internal_refs, tokens, copy_button, search, ids_exist, cli_exact, home,
+          no_internal_refs, tokens, copy_button, search, ids_exist, repo_paths, bundled_plugins,
+          cli_exact, home,
           plugins_pages, first_plugin_build, cpp_page,
           host_api_complete, services_complete, keys_complete, events_complete,
           diagnostics_complete,

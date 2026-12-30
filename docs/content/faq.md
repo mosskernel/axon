@@ -128,8 +128,8 @@ read once. Restart axon to pick up a changed plugin or config.
 
 ## Does axon run on macOS or Windows?
 
-axon does not build on macOS today: `src/loop.c` and `src/tty.c` call
-`pipe2`, which macOS lacks. Linux is what is built and tested. Windows is not
+axon does not build on macOS today: `kernel/src/loop.c` and
+`kernel/src/tty.c` call `pipe2`, which macOS lacks. Linux is what is built and tested. Windows is not
 supported.
 
 ## How do I contribute?

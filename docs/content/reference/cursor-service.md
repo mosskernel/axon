@@ -8,7 +8,8 @@ weight = 70
 
 `cursor` is provided by the bundled cursor plugin, not by the kernel. Its
 header is `plugins/cursor/cursor.h`; the bundled plugins build with
-`-I plugins` and include `"cursor/cursor.h"`, out of tree copy the header.
+`-I plugins` and include `"cursor/cursor.h"`, out of tree copy the header
+or take it from `include/` in the plugin's archive.
 Without the cursor plugin loaded, plugins that depend on `cursor` are skipped
 with `PLUGIN skipped: cursor v1 missing`.
 

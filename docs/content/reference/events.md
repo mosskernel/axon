@@ -29,7 +29,7 @@ the handler call; copy what you keep.
 | `AXON_EVENT_KEY` | `key` | `const struct axon_key_event *` | kernel |
 | `AXON_EVENT_RESIZE` | `resize` | `const struct axon_resize_event *` | kernel |
 | `AXON_EVENT_SHUTDOWN` | `shutdown` | `NULL` | kernel |
-| `AXON_BUFFER_EVENT_CHANGED` | `buffer.changed` | `const struct axon_buffer_change *` | kernel's buffer service (`include/axon/buffer.h`) |
+| `AXON_BUFFER_EVENT_CHANGED` | `buffer.changed` | `const struct axon_buffer_change *` | kernel's buffer service (`kernel/include/axon/buffer.h`) |
 | `AXON_CURSOR_EVENT_MOVED` | `cursor.moved` | `const axon_pos *` | cursor plugin (`plugins/cursor/cursor.h`) |
 
 The kernel ignores what its own `emit` returns, except for `key` and

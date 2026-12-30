@@ -1,0 +1,32 @@
+[project]
+name = "cursor"
+version = "0.1.0"
+description = "The cursor and the cursor service"
+tag = "cursor@{version}"
+inputs = ["**", "!build", "!dist", "../../cmake", "../../kernel/include", "../../tests/test.h"]
+
+[project.uses]
+axon = "0"
+
+[targets.build]
+description = "Debug build of the plugin and its tests, warnings as errors"
+command = [
+    'cmake -S . -B build/debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DAXON_WARNINGS_AS_ERRORS=ON -DAXON_PLUGIN_DIR="$PWD/../../build/debug/plugins"',
+    "cmake --build build/debug",
+]
+inputs = ["@cursor"]
+outputs = ["build/debug", "../../build/debug/plugins/cursor.so"]
+
+[targets.test]
+description = "Run the plugin's unit tests"
+command = "ctest --test-dir build/debug --output-on-failure --parallel 4"
+depends_on = ["build"]
+inputs = ["@cursor"]
+
+[targets.package]
+description = "Release build of the plugin, archived in dist/ with a checksum"
+command = "bash ../../scripts/package.sh"
+
+[targets.clean]
+description = "Remove build/ and dist/"
+command = "rm -rf build dist"

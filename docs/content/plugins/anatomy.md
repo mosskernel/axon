@@ -156,9 +156,9 @@ service functions get only `self`, not a host.
 
 ## Priority
 
-Priority is a signed 32-bit integer; the bundled plugins use `0`. One rule
-covers every use: a higher priority is closer to the user and has the final
-say.
+Priority is a signed 32-bit integer; the bundled plugins use `0`, except
+`linenumbers` with `-10`. One rule covers every use: a higher priority is
+closer to the user and has the final say.
 
 | Where | Higher priority |
 | --- | --- |

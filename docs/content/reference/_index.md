@@ -18,14 +18,14 @@ ABI 0.x may change before 1.0; from 1.0 append-only within a major, breaking cha
 
 | Page | Covers | Header |
 | --- | --- | --- |
-| [Host API](@/reference/host-api.md) | Every function in `struct axon_host`. | `include/axon/axon.h` |
-| [Types](@/reference/types.md) | The descriptor, results, service declarations, regions, styles, callbacks and macros. | `include/axon/axon.h` |
-| [Events](@/reference/events.md) | Every kernel event and `cursor.moved`, with payloads. | `include/axon/axon.h`, `plugins/cursor/cursor.h` |
-| [Keys](@/reference/keys.md) | Key codes, modifiers, and how terminal input decodes to them. | `include/axon/axon.h` |
-| [Buffer service](@/reference/buffer-service.md) | `buffer` 1.0, provided by the kernel. | `include/axon/buffer.h` |
-| [View service](@/reference/view-service.md) | `view` 1.0, provided by the kernel. | `include/axon/view.h` |
-| [Cursor service](@/reference/cursor-service.md) | `cursor` 1.0, provided by the bundled cursor plugin. | `plugins/cursor/cursor.h` |
-| [Diagnostics](@/reference/diagnostics.md) | Every diagnostic message, the banner and the exit summary. | `src/` |
+| [Host API](@/reference/host-api.md) | Every function in `struct axon_host`. | `kernel/include/axon/axon.h` |
+| [Types](@/reference/types.md) | The descriptor, results, service declarations, regions, styles, callbacks and macros. | `kernel/include/axon/axon.h` |
+| [Events](@/reference/events.md) | Every kernel event and `cursor.moved`, with payloads. | `kernel/include/axon/axon.h`, `plugins/cursor/cursor.h` |
+| [Keys](@/reference/keys.md) | Key codes, modifiers, and how terminal input decodes to them. | `kernel/include/axon/axon.h` |
+| [Buffer service](@/reference/buffer-service.md) | `buffer` 1.1, provided by the kernel. | `kernel/include/axon/buffer.h` |
+| [View service](@/reference/view-service.md) | `view` 1.0, provided by the kernel. | `kernel/include/axon/view.h` |
+| [Cursor service](@/reference/cursor-service.md) | `cursor` 1.1, provided by the bundled cursor plugin. | `plugins/cursor/cursor.h` |
+| [Diagnostics](@/reference/diagnostics.md) | Every diagnostic message, the banner and the exit summary. | `kernel/src/` |
 
 ## Conventions
 
