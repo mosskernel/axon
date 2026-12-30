@@ -466,7 +466,7 @@ quitting in normal mode". Without tests, the description of `build` is "Debug bu
 | Setup | `make dev-setup` without notch, with 0.3.0 and with 0.4.0; notch 0.3.0 exits 3 in the root |
 | Documentation | the commands of `docs.yml`; `git grep -nE '\.notch-version'` finds only the spec and this plan |
 
-- [ ] Done
+- [x] Done
 
 ## Deviations
 
@@ -477,3 +477,5 @@ quitting in normal mode". Without tests, the description of `build` is "Debug bu
   releases no new axon. The note can go after the next axon release.
 - **Spec:** notch 0.4.0 refuses arguments after `--` together with `--all`, so they work for one Project at a
   time. The sentence about them in the spec's Decisions now says so.
+- **Integration:** the `artifacts` job ran only with `act`, on x86-64 images and with a fake `gh`. A real upload,
+  and packaging on arm64, are first seen at the next release.

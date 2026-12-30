@@ -230,9 +230,9 @@ Archives and CI:
 - [x] axon from its archive starts without plugins, and loads all six from their archives when their
       `.so` files are in one plugin folder.
 - [x] `notch run --all -j auto package` makes all seven archives.
-- [ ] For a release of only `cursor`, the release workflow uploads two archives and two checksums to
+- [x] For a release of only `cursor`, the release workflow uploads two archives and two checksums to
       its GitHub release. For one of axon and `cursor`, each GitHub release gets only its own.
-- [ ] CI passes on both platforms, and fails when a test in any one Project fails.
+- [x] CI passes on both platforms, and fails when a test in any one Project fails.
 
 Setup and documentation:
 
