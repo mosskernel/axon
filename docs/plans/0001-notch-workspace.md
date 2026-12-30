@@ -352,7 +352,7 @@ quitting in normal mode". Without tests, the description of `build` is "Debug bu
   nothing else. `CMAKE_SOURCE_DIR` differs between the two ways to build, so don't use it.
 - **Verify:** in `kernel/`, `notch run test` passes 15 tests. `axon --version` prints `axon 0.2.0`, and another Version
   after `notch.toml` changes and `notch run build`. Plain `cmake -S kernel -B <folder>` builds too.
-- [ ] Done
+- [x] Done
 
 ### B. Each plugin builds and tests on its own
 
@@ -364,7 +364,7 @@ quitting in normal mode". Without tests, the description of `build` is "Debug bu
   `plugin.c`, only `.version` changes, to `AXON_PLUGIN_VERSION`.
 - **Verify:** in each folder, `notch run build` makes `build/debug/plugins/<name>.so` in the root, and no
   `kernel/build/` appears. `notch run test` passes in the three with tests. `strings` finds the Version in each `.so`.
-- [ ] Done
+- [x] Done
 
 ### C. The end-to-end tests build on their own
 
@@ -379,7 +379,7 @@ quitting in normal mode". Without tests, the description of `build` is "Debug bu
 - **Verify:** `cmake -S tests/e2e -B <folder> -DAXON_BIN=/none` builds without the kernel or plugins, and `test_pty_run` passes.
   `test_plugin_versions` fails there, and passes with `AXON_PLUGIN_DIR` set to a scratch folder of six modules that
   have the right Versions. The other tests first run in integration.
-- [ ] Done
+- [x] Done
 
 ### D. Packaging and setup scripts
 
@@ -410,7 +410,7 @@ quitting in normal mode". Without tests, the description of `build` is "Debug bu
   tag. The condition of `publish` stays. In `docs.yml`, `kernel/**` replaces `include/**` and `src/**`. Pass
   expressions through `env:`, never inside `run:`.
 - **Verify:** `actionlint`
-- [ ] Done
+- [x] Done
 
 ### F. Docs site
 
@@ -424,7 +424,7 @@ quitting in normal mode". Without tests, the description of `build` is "Debug bu
   from `kernel/include/` or axon's archive, and the CMake example works outside the repository, since
   the repository now uses a helper. The plain CMake commands and `build/` paths stay as they are.
 - **Verify:** in `docs/`, the commands of the `build` job in `docs.yml`, all of them. The new CMake example builds `hello.so`.
-- [ ] Done
+- [x] Done
 
 ### G. Repository docs
 
@@ -439,7 +439,7 @@ quitting in normal mode". Without tests, the description of `build` is "Debug bu
 - **Verify:** `grep -rnE '\.notch-version|pinned notch' README.md AGENTS.md CODING_STANDARDS.md` finds nothing. Every path they
   name exists. `readme_example` and `readme_links` from
   `docs/tools/check_site.py`, called on their own because F changes the rest of that file, return no failures.
-- [ ] Done
+- [x] Done
 
 ## Integration
 
@@ -470,4 +470,10 @@ quitting in normal mode". Without tests, the description of `build` is "Debug bu
 
 ## Deviations
 
-None yet.
+- **F:** `check_site.py` also checks that the repository paths a page names exist, and that every bundled
+  plugin is documented. `bundled-plugins.md` got a `linenumbers` section, and wrong statements about priorities
+  and config were corrected.
+- **F:** `getting-started.md` notes that axon's v0.2.0 archive still holds the plugins, because this work
+  releases no new axon. The note can go after the next axon release.
+- **Spec:** notch 0.4.0 refuses arguments after `--` together with `--all`, so they work for one Project at a
+  time. The sentence about them in the spec's Decisions needs correcting in integration.
