@@ -8,12 +8,12 @@
 dev-setup:
 	@git config core.hooksPath .githooks
 	@bash scripts/install-notch.sh
-	@command -v notch >/dev/null || \
+	@command -v notch > /dev/null || \
 		echo "warning: $${NOTCH_INSTALL_DIR:-$$HOME/.local/bin} is not on the PATH" >&2
 	@for tool in cmake ninja cc c++ clang-format; do \
-		command -v "$$tool" >/dev/null || echo "warning: $$tool is not installed" >&2; \
+		command -v "$$tool" > /dev/null || echo "warning: $$tool is not installed" >&2; \
 	done
-	@if command -v clang-format >/dev/null; then \
+	@if command -v clang-format > /dev/null; then \
 		expected="$$(cat .clang-format-version)"; \
 		actual="$$(clang-format --version | sed -n 's/^.*clang-format version \([^ ]*\).*$$/\1/p')"; \
 		if [ "$${actual%.*}" != "$${expected%.*}" ]; then \
