@@ -38,9 +38,20 @@ make dev-setup
 notch run dev -- FILE
 ```
 
-`make dev-setup` installs [notch](https://github.com/mosskernel/notch-cli) in
-`~/.local/bin`, which must be on your `PATH`. `notch project` lists what else it
-can run. Plain CMake works too:
+axon needs [notch](https://github.com/mosskernel/notch-cli) 0.4.0 or later.
+`make dev-setup` installs the latest release in `~/.local/bin`, which must be on
+your `PATH`, when notch is missing or older.
+
+The kernel in `kernel/`, each plugin in `plugins/` and the end-to-end tests in
+`tests/e2e/` are separate notch projects. `notch workspace` lists them and what
+they can run:
+
+```sh
+notch run --all -j auto test    # build and test everything
+notch run cursor/test           # build and test one plugin
+```
+
+Both skip what is up to date; `--force` runs it anyway. Plain CMake works too:
 
 ```sh
 cmake -B build && cmake --build build
@@ -62,11 +73,18 @@ To install the plugins and switch one off, see
 | Plugin | Adds |
 | --- | --- |
 | `cursor` | The cursor and the `cursor` service. |
-| `motions` | `h` `j` `k` `l` and `q`. |
+| `insert` | Typing in insert mode. |
+| `linenumbers` | Line numbers next to the text. |
+| `mode` | Editing modes and the `mode` service. |
+| `motions` | Movement and quitting in normal mode: `h` `j` `k` `l` and `q`. |
 | `statusline` | A status line on the bottom edge. |
 
 Each is an ordinary plugin; disable or replace any of them. Details in
 [bundled plugins](https://axon.twankuipers.nl/using/bundled-plugins/).
+
+axon and each plugin have their own version, changelog and
+[releases](https://github.com/mosskernel/axon/releases), with an archive for
+x86-64 and one for arm64. The archive of axon holds no plugins.
 
 ## A minimal plugin
 

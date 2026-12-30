@@ -286,7 +286,7 @@ source-path=SCRIPTDIR
 
 # Exceptions in axon
 
-- **Public ABI names.** Types in `include/axon/`, `plugins/cursor/cursor.h` and
+- **Public ABI names.** Types in `kernel/include/axon/`, `plugins/cursor/cursor.h` and
   `plugins/mode/mode.h` are `struct axon_<name>`, with a `_v<major>` suffix for
   services, not `PascalCase` typedefs. Plugins compile against these names, so they
   don't change to fit the naming table.
