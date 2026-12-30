@@ -62,7 +62,7 @@ toolchain.
 | `build`          | `axon`, each plugin, `e2e`               | debug build with tests, warnings as errors; `e2e` first builds axon and the plugins |
 | `test`           | `axon`, `cursor`, `mode`, `statusline`, `e2e` | runs its tests, after `build`        |
 | `package`        | `axon`, each plugin                      | release build, archived in its `dist/`    |
-| `clean`          | every Project                            | removes its `build/` and `dist/`          |
+| `clean`          | every Project                            | removes its `build/`, and its `dist/` if it packages |
 | `dev`            | the root                                 | builds axon and the plugins and runs axon with them; `-- FILE` opens `FILE` |
 | `lint`, `format` | the root                                 | checks or formats every C and C++ file    |
 
