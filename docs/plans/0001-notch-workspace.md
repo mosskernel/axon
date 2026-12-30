@@ -29,7 +29,7 @@ No task needs another one.
 - **Verify:** `cmake -S . -B build` configures; `notch workspace` lists the nine Projects;
   `notch version --all --dry-run` takes each plugin to 0.1.0, finds nothing for axon and gives no warnings.
   Nothing is compiled or tested until A, B and C are done.
-- [ ] Done
+- [x] Done
 
 ### Moves
 
