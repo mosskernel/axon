@@ -19,7 +19,7 @@ CMakeUserPresets.json
 
 /axon
 build/
-/dist/
+dist/
 cmake-build-*
 
 # Agent worktrees, review reports and parked ideas
